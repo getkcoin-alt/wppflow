@@ -36,7 +36,7 @@ describe("the Developers module on a plan without the API tools", () => {
     expect(screen.getByText(/Your company is on the Growth plan\. Business adds AI agent access, API keys, signed webhooks, the API tester and Postman collection/)).toBeDefined();
     expect(await screen.findByRole("heading", { name: "What is the code for?" })).toBeDefined();
     // none of the Business tools or their tabs
-    for (const name of ["API tester", "Postman & examples", "API keys", "Webhooks", "AI agents"]) expect(screen.queryByText(name)).toBeNull();
+    for (const name of ["API tester", "API docs", "API keys", "Webhooks", "AI agents"]) expect(screen.queryByText(name)).toBeNull();
     expect(screen.queryByRole("tablist", { name: "Developer sections" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Execute request" })).toBeNull();
   });

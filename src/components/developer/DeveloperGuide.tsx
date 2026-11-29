@@ -6,7 +6,6 @@ import {
   apiDelete,
   apiRequest,
   getStoredTenantId,
-  resolveEndpoint,
 } from "../../services/api";
 import type { DevSubTab } from "../layout/navigation";
 import { Copy, Lock } from "lucide-react";
@@ -16,6 +15,8 @@ import { btn, inputCls, textareaCls } from "../ui/styles";
 import { OtpStudio } from "./otp/OtpStudio";
 import { AgentsStudio } from "./agents/AgentsStudio";
 import { PostmanCard } from "./postman/PostmanCard";
+import { ApiReference } from "./postman/ApiReference";
+import { ShareDocsCard } from "./postman/ShareDocsCard";
 /** What a key may be given: the server's three scopes, in words */
 const KEY_SCOPES: [string, string, string][] = [
   ["inbox", "Chats and messages", "Read chats, message people and groups, send files"],
@@ -75,7 +76,7 @@ export function DeveloperGuide({
       setBusy(false);
     }
   };
-  // Free OTP is for every plan; the API tester, Postman collection, keys and webhooks are the Business plan's, and say so instead of showing
+  // Free OTP is for every plan; the API tester, API docs, keys and webhooks are the Business plan's, and say so instead of showing
   const tabs = DEV_TABS.filter((t) => (!t.manager || canManage) && (t.key === "otp" || !apiPlan));
   const tab = apiPlan ? "otp" : activeDevTab;
   const card = "card p-5 sm:p-7";
@@ -399,6 +400,7 @@ export function DeveloperGuide({
 
         {tab === "sdks" && (
           <>
+            <ShareDocsCard />
             <PostmanCard
               canManage={canManage}
               onOpenKeys={() => {
@@ -406,16 +408,7 @@ export function DeveloperGuide({
                 onSelectDevTab("keys");
               }}
             />
-          <div className={`${card} space-y-4`}>
-            <h2 className="text-[20px] font-semibold">
-              Authenticated API examples
-            </h2>
-            <p className="text-[14.5px] text-fg-2">
-              Use a scoped key created in API keys. These are documentation
-              examples, not executed requests.
-            </p>
-            <pre className="overflow-auto rounded-2xl bg-surface-2 p-4 font-mono text-[12.5px] text-fg-2">{`curl '${resolveEndpoint("/api/contacts")}' \\\n  -H 'Authorization: Bearer YOUR_CONTACTS_API_KEY'\n\nconst response = await fetch('${resolveEndpoint("/api/contacts")}', {\n  headers: {Authorization: 'Bearer YOUR_CONTACTS_API_KEY'}\n});\nconst contacts = await response.json();`}</pre>
-          </div>
+            <ApiReference />
           </>
         )}
         {apiPlan && (

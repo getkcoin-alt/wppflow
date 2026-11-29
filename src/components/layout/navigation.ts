@@ -136,7 +136,7 @@ export const DEV_TABS: { key: DevSubTab; label: string; manager?: boolean }[] =
     { key: "otp", label: "Free OTP" },
     { key: "agents", label: "AI agents", manager: true },
     { key: "docs", label: "API tester" },
-    { key: "sdks", label: "Postman & examples" },
+    { key: "sdks", label: "API docs" },
     { key: "webhooks", label: "Webhooks", manager: true },
     { key: "keys", label: "API keys", manager: true },
   ];
