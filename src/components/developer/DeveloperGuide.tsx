@@ -17,6 +17,7 @@ import { AgentsStudio } from "./agents/AgentsStudio";
 import { PostmanCard } from "./postman/PostmanCard";
 import { ApiReference } from "./postman/ApiReference";
 import { ShareDocsCard } from "./postman/ShareDocsCard";
+import { ApiVideoCard } from "./postman/ApiVideoCard";
 /** What a key may be given: the server's three scopes, in words */
 const KEY_SCOPES: [string, string, string][] = [
   ["inbox", "Chats and messages", "Read chats, message people and groups, send files"],
@@ -204,6 +205,13 @@ export function DeveloperGuide({
 
         {tab === "keys" && (
           <div className="space-y-4">
+            <p className="text-[14px] text-fg-2">
+              New to the API?{" "}
+              <button type="button" className="underline text-fg" onClick={() => onSelectDevTab("sdks")}>
+                Watch the 2-minute video
+              </button>{" "}
+              or open the API docs.
+            </p>
             <form
               className={`${card} space-y-4`}
               onSubmit={(e) => {
@@ -400,6 +408,7 @@ export function DeveloperGuide({
 
         {tab === "sdks" && (
           <>
+            <ApiVideoCard />
             <ShareDocsCard />
             <PostmanCard
               canManage={canManage}
