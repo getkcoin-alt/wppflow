@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Scriwo API explained</title>
+<style>
+:root{--brand:#0f6b52;--brand2:#14a37a;--gold:#c9a24a;--ink:#16201b;--ink2:#4a5750;--ink3:#7b8780;--card:#fff;--line:#dfe6e1;--bg1:#f3f6f1;--bg2:#e2eee7;--code:#101a16;--green:#7be0b3;--amber:#f1c36b;--blue:#8cc4ff;--red:#e5655a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:linear-gradient(135deg,var(--bg1),var(--bg2))}
+#stage:before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(20,163,122,.16),transparent 65%)}
+header{position:absolute;left:44px;top:26px;right:44px;height:44px;display:flex;align-items:center;gap:12px;z-index:5}
+header img{width:34px;height:34px;border-radius:9px}header b{font-size:20px;letter-spacing:.2px}header span{color:var(--ink3);font-size:17px}
+#chip{margin-left:auto;background:var(--brand);color:#fff;font-weight:700;font-size:17px;padding:8px 18px;border-radius:999px;opacity:0}
+.scene{position:absolute;left:0;top:84px;width:1280px;height:480px;opacity:0}
+.abs{position:absolute}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgba(20,60,45,.10)}
+h1{font-size:64px;line-height:1.05;letter-spacing:-1px}h2{font-size:34px;letter-spacing:-.4px}
+.sub{font-size:26px;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 20px;font-weight:700;font-size:22px;background:#fff;border:1px solid var(--line)}
+.code{background:var(--code);border-radius:16px;box-shadow:0 18px 40px rgba(10,30,22,.25);overflow:hidden}
+.code .bar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#17241e;color:#a8bbb1;font:600 16px ui-monospace,Menlo,monospace}
+.code .bar i{width:11px;height:11px;border-radius:50%;background:#35493f}.code .bar span{margin-left:8px}
+.code pre{padding:14px 18px 16px;color:#d9e8df;font:500 20px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;min-height:60px}
+.k{color:#9bd4ff}.s{color:var(--green)}.n{color:var(--amber)}.m{color:#ff9f8e;font-weight:700}.c{color:#6d8277}
+mark{background:rgba(241,195,107,.28);color:#ffe3a8;border-radius:4px;padding:0 3px}
+.phone{background:#0b141a;border-radius:38px;padding:12px;box-shadow:0 22px 46px rgba(10,30,22,.30)}
+.phone .scr{background:#e9e4da;border-radius:28px;overflow:hidden;height:100%;display:flex;flex-direction:column}
+.phone .top{background:#0f6b52;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.phone .top i{width:34px;height:34px;border-radius:50%;background:#bfe6d6;display:block}
+.phone .chat{flex:1;padding:16px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.bubble{align-self:flex-end;background:#d9fdd3;border-radius:14px 14px 4px 14px;padding:10px 14px 8px;font-size:18px;line-height:1.3;max-width:90%;box-shadow:0 1px 1px rgba(0,0,0,.12);opacity:0}
+.bubble small{display:block;text-align:right;color:#53a0d6;font-size:14px;margin-top:2px}
+.node{width:240px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:24px;text-align:center}
+.cap{position:absolute;left:90px;right:90px;bottom:60px;height:104px;display:flex;align-items:center;justify-content:center;z-index:6}
+.cap p{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:22px;padding:16px 28px;font-size:30px;line-height:1.3;text-align:center;box-shadow:0 12px 30px rgba(20,60,45,.12);max-width:1100px}
+#bar{position:absolute;left:0;bottom:0;width:100%;height:8px;background:rgba(15,107,82,.14);z-index:7}#bar i{display:block;height:100%;width:0;background:var(--brand)}
+.tile{width:240px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-weight:700;font-size:25px;text-align:center}
+.rule{width:340px;height:330px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.rule b{font-size:26px;line-height:1.25}.rule .big{font-size:76px;font-weight:800;color:var(--brand);letter-spacing:-2px;line-height:1}
+.tab{display:inline-block;padding:10px 18px;border-radius:999px;font-size:19px;font-weight:600;color:var(--ink2)}
+svg{display:block}
+</style></head>
+<body>
+<div id="stage">
+  <header><img src="../../public/brand/scriwo-mark-64.png" alt=""><b>Scriwo</b><span>API explained</span><div id="chip"></div></header>
+
+  <!-- 1 intro -->
+  <div class="scene" id="sc-intro">
+    <img id="i-mark" class="abs" src="../../public/brand/scriwo-mark.webp" style="left:90px;top:60px;width:150px;height:150px;border-radius:34px;box-shadow:0 18px 40px rgba(20,60,45,.18)" alt="">
+    <h1 id="i-title" class="abs" style="left:280px;top:70px;width:840px">The Scriwo API</h1>
+    <div id="i-sub" class="abs sub" style="left:284px;top:160px;width:820px">How it works, in simple steps</div>
+    <div class="abs" style="left:90px;top:300px;display:flex;gap:18px">
+      <div id="i-p1" class="pill">💬 Send WhatsApp messages</div><div id="i-p2" class="pill">📖 Read your chats</div><div id="i-p3" class="pill">⌨️ Nobody types</div>
+    </div>
+  </div>
+
+  <!-- 2 idea -->
+  <div class="scene" id="sc-idea">
+    <div id="d-n1" class="abs card node" style="left:70px;top:130px"><svg width="86" height="70" viewBox="0 0 86 70"><rect x="3" y="3" width="80" height="64" rx="9" fill="#fff" stroke="#16201b" stroke-width="4"/><rect x="3" y="3" width="80" height="16" rx="8" fill="#16201b"/><rect x="14" y="30" width="38" height="8" rx="4" fill="#14a37a"/><rect x="14" y="46" width="56" height="8" rx="4" fill="#cdd8d2"/></svg>Your software<span style="font-size:17px;font-weight:500;color:var(--ink3)">website, app or system</span></div>
+    <div id="d-n2" class="abs card node" style="left:520px;top:130px"><img src="../../public/brand/scriwo-mark.webp" width="84" height="84" style="border-radius:22px" alt="">Scriwo</div>
+    <div id="d-n3" class="abs card node" style="left:970px;top:130px"><svg width="64" height="84" viewBox="0 0 64 84"><rect x="3" y="3" width="58" height="78" rx="12" fill="#fff" stroke="#16201b" stroke-width="4"/><rect x="12" y="20" width="34" height="14" rx="6" fill="#d9fdd3"/><rect x="18" y="40" width="34" height="14" rx="6" fill="#d9fdd3"/><circle cx="32" cy="70" r="3" fill="#16201b"/></svg>WhatsApp</div>
+    <svg class="abs" style="left:0;top:0" width="1280" height="480" viewBox="0 0 1280 480">
+      <path id="d-a1" d="M312 205 H508" stroke="#14a37a" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="196" stroke-dashoffset="196"/>
+      <path id="d-a2" d="M762 205 H958" stroke="#14a37a" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="196" stroke-dashoffset="196"/>
+      <path id="d-a3" d="M960 285 C860 360 410 360 312 285" stroke="#c9a24a" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12" fill="none" stroke-dashoffset="0"/>
+      <circle id="d-dot1" r="12" fill="#0f6b52" cx="312" cy="205"/><circle id="d-dot2" r="12" fill="#0f6b52" cx="762" cy="205"/>
+    </svg>
+    <div id="d-l1" class="abs pill" style="left:340px;top:140px;font-size:19px">small request</div>
+    <div id="d-l2" class="abs pill" style="left:790px;top:140px;font-size:19px">the message</div>
+    <div id="d-l3" class="abs pill" style="left:520px;top:352px;font-size:19px;background:#fff7e0;border-color:#ead9a4">“sent!” — what happened</div>
+  </div>
+
+  <!-- 3 key -->
+  <div class="scene" id="sc-key">
+    <div id="k-dash" class="abs card" style="left:70px;top:20px;width:590px;height:440px;padding:26px 30px">
+      <div style="font-size:15px;color:var(--ink3);font-weight:600">Developers › API keys</div>
+      <h2 style="margin:6px 0 14px;font-size:28px">Make an API key</h2>
+      <div style="border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:20px;background:#f6f8f6">Shop website</div>
+      <div style="margin:16px 0 6px;font-size:16px;font-weight:700;color:var(--ink2)">What may this key do?</div>
+      <div id="k-opts" style="display:flex;flex-direction:column;gap:9px">
+        <div class="opt" style="display:flex;gap:12px;align-items:center;background:#f6f8f6;border-radius:12px;padding:11px 14px;font-size:19px"><span class="box" style="width:24px;height:24px;border-radius:7px;border:2px solid #9aa8a0;display:grid;place-items:center;color:#fff;font-size:17px"></span>Chats and messages</div>
+        <div class="opt" style="display:flex;gap:12px;align-items:center;background:#f6f8f6;border-radius:12px;padding:11px 14px;font-size:19px"><span class="box" style="width:24px;height:24px;border-radius:7px;border:2px solid #9aa8a0;display:grid;place-items:center;color:#fff;font-size:17px"></span>Contacts and labels</div>
+        <div class="opt" style="display:flex;gap:12px;align-items:center;background:#f6f8f6;border-radius:12px;padding:11px 14px;font-size:19px"><span class="box" style="width:24px;height:24px;border-radius:7px;border:2px solid #9aa8a0;display:grid;place-items:center;color:#fff;font-size:17px"></span>Your WhatsApp numbers</div>
+      </div>
+      <div id="k-btn" class="abs" style="right:30px;bottom:24px;background:var(--brand);color:#fff;font-weight:700;font-size:20px;padding:12px 24px;border-radius:999px">Create key</div>
+    </div>
+    <div id="k-key" class="abs card" style="left:720px;top:40px;width:490px;padding:26px 28px;border:2px solid var(--gold)">
+      <div style="font-weight:800;font-size:23px;margin-bottom:10px">🔑 Copy this key now</div>
+      <div style="font:600 20px ui-monospace,Menlo,monospace;background:#f1f5f2;border-radius:12px;padding:15px;word-break:break-all">wpp_7c1e5a90b3f2…d84a</div>
+      <div style="margin-top:12px;font-size:19px;color:var(--ink2)">It is shown <b>only once</b>.</div>
+    </div>
+    <div id="k-safe" class="abs card" style="left:720px;top:270px;width:490px;padding:22px 28px;display:flex;gap:18px;align-items:center;background:#fff4f2;border-color:#f1c2bb">
+      <svg width="54" height="62" viewBox="0 0 54 62"><rect x="6" y="26" width="42" height="32" rx="8" fill="#e5655a"/><path d="M15 26 V18 a12 12 0 0 1 24 0 V26" stroke="#e5655a" stroke-width="7" fill="none"/></svg>
+      <div style="font-size:23px;font-weight:700;line-height:1.25">Like a password.<br><span style="color:#b23a30">Never share it in public.</span></div>
+    </div>
+  </div>
+
+  <!-- 4 number -->
+  <div class="scene" id="sc-number">
+    <div id="n-c1" class="abs code" style="left:60px;top:20px;width:700px"><div class="bar"><i></i><i></i><i></i><span>Ask Scriwo for your numbers</span></div><pre></pre></div>
+    <div id="n-c2" class="abs code" style="left:60px;top:150px;width:700px"><div class="bar"><i></i><i></i><i></i><span>Scriwo answers</span></div><pre></pre></div>
+    <div id="n-card" class="abs card" style="left:800px;top:100px;width:410px;padding:30px">
+      <div style="font-size:16px;color:var(--ink3);font-weight:700;letter-spacing:.6px">YOUR WHATSAPP NUMBER</div>
+      <div style="font-size:38px;font-weight:800;margin:6px 0 2px">main-line</div>
+      <div style="font-size:22px;color:var(--ink2)">+971 50 000 0001</div>
+      <div style="margin-top:18px"><span class="pill" style="background:#e5f7ee;border-color:#b6e5cd;color:#0b6b46">● Connected</span></div>
+    </div>
+  </div>
+
+  <!-- 5 person -->
+  <div class="scene" id="sc-person">
+    <div id="p-c1" class="abs code" style="left:40px;top:4px;width:810px"><div class="bar"><i></i><i></i><i></i><span>1 · Open the chat</span></div><pre></pre></div>
+    <div id="p-c2" class="abs code" style="left:40px;top:226px;width:810px"><div class="bar"><i></i><i></i><i></i><span>2 · Send the text</span></div><pre></pre></div>
+    <div id="p-note" class="abs card" style="left:40px;top:396px;width:600px;padding:12px 22px;background:#fff7e0;border-color:#ead9a4;font-size:23px;font-weight:700">Same key twice = the message is sent only once ✓</div>
+    <div id="p-phone" class="abs phone" style="left:900px;top:74px;width:290px;height:380px"><div class="scr"><div class="top"><i></i>Maria</div><div class="chat"><div class="bubble" id="p-b1">Your order 1001 has shipped 🎉<small>10:42 ✓✓</small></div></div></div></div>
+  </div>
+
+  <!-- 6 group -->
+  <div class="scene" id="sc-group">
+    <div id="g-c1" class="abs code" style="left:40px;top:4px;width:850px"><div class="bar"><i></i><i></i><i></i><span>1 · Find the group</span></div><pre></pre></div>
+    <div id="g-c2" class="abs code" style="left:40px;top:236px;width:850px"><div class="bar"><i></i><i></i><i></i><span>2 · Send the text</span></div><pre></pre></div>
+    <div id="g-phone" class="abs phone" style="left:920px;top:40px;width:290px;height:400px"><div class="scr"><div class="top"><i style="background:#ffe2a8"></i>Project team</div><div class="chat"><div class="bubble" id="g-b1">Meeting at 4 pm<small>10:45 ✓✓</small></div></div></div></div>
+  </div>
+
+  <!-- 7 more -->
+  <div class="scene" id="sc-more">
+    <h2 id="m-h" class="abs" style="left:70px;top:10px;width:1140px;text-align:center;font-size:40px">And there is more</h2>
+    <div id="m-t1" class="abs card tile" style="left:70px;top:130px"><span style="font-size:64px">📎</span>Pictures and documents</div>
+    <div id="m-t2" class="abs card tile" style="left:350px;top:130px"><span style="font-size:64px">💬</span>Read your chats</div>
+    <div id="m-t3" class="abs card tile" style="left:630px;top:130px"><span style="font-size:64px">🔎</span>Search messages</div>
+    <div id="m-t4" class="abs card tile" style="left:910px;top:130px"><span style="font-size:64px">👥</span>Contacts and labels</div>
+  </div>
+
+  <!-- 8 rules -->
+  <div class="scene" id="sc-rules">
+    <h2 id="r-h" class="abs" style="left:70px;top:0;width:1140px;text-align:center;font-size:40px">A few simple rules</h2>
+    <div id="r-1" class="abs card rule" style="left:70px;top:90px"><div class="big">60</div><b>messages a minute, at most</b></div>
+    <div id="r-2" class="abs card rule" style="left:470px;top:90px"><svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="39" fill="#e5f7ee" stroke="#14a37a" stroke-width="5"/><path d="M26 44 l11 11 23-26" stroke="#0f6b52" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Only message people who expect to hear from you</b></div>
+    <div id="r-3" class="abs card rule" style="left:870px;top:90px"><div style="display:flex;gap:10px;align-items:center"><span class="pill" style="background:#fff4d6;border-color:#ecd48b;color:#8a6200">uncertain</span><span style="font-size:28px">→</span></div><span class="pill" style="background:#e5f7ee;border-color:#b6e5cd;color:#0b6b46">● Is my number connected?</span><b>Check before you send it again</b></div>
+  </div>
+
+  <!-- 9 start -->
+  <div class="scene" id="sc-start">
+    <div id="s-tabs" class="abs card" style="left:70px;top:10px;width:1140px;padding:14px 20px"><div style="font-size:15px;color:var(--ink3);font-weight:700;margin:0 0 8px 8px">DEVELOPERS</div>
+      <span class="tab">Free OTP</span><span class="tab">AI agents</span><span class="tab">API tester</span><span class="tab" id="s-docs">API docs</span><span class="tab">Webhooks</span><span class="tab">API keys</span></div>
+    <div id="s-card" class="abs card" style="left:70px;top:130px;width:1140px;padding:26px 34px;display:flex;align-items:center;gap:30px">
+      <div style="flex:1"><div style="font-size:30px;font-weight:800">Postman collection</div><div style="font-size:21px;color:var(--ink2);margin-top:6px">Every call, ready to run. Paste your key and send.</div></div>
+      <div id="s-dl" style="background:var(--brand);color:#fff;font-weight:700;font-size:22px;padding:15px 28px;border-radius:999px">⬇ Download collection</div>
+    </div>
+    <div id="s-end" class="abs" style="left:0;top:0;width:1280px;height:480px;background:linear-gradient(135deg,#f3f6f1,#dcebe3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0">
+      <img src="../../public/brand/scriwo-mark.webp" width="110" height="110" style="border-radius:28px;box-shadow:0 18px 40px rgba(20,60,45,.18)" alt="">
+      <div style="font-size:54px;font-weight:800;letter-spacing:-1px">Thank you</div>
+      <div style="font-size:28px;color:var(--ink2)">Everything is here:</div>
+      <div style="font:700 34px ui-monospace,Menlo,monospace;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 26px;color:var(--brand)">api.scriwo.com/docs</div>
+    </div>
+  </div>
+
+  <div class="cap"><p id="cap" style="opacity:0"></p></div>
+  <div id="bar"><i></i></div>
+</div>
+
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const prog = (t, s, d = 0.6) => ease(clamp((t - s) / d));
+const lin = (t, s, d) => clamp((t - s) / d);
+const $ = (id) => document.getElementById(id);
+const show = (el, p, o = {}) => { el.style.opacity = p; el.style.transform = `translate(${(1 - p) * (o.x || 0)}px,${(1 - p) * (o.y === undefined ? 20 : o.y)}px) scale(${1 + ((o.scale || 1) - 1) * (1 - p)})`; };
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// a tiny highlighter for the code windows: only what is typed so far is shown
+function paint(text, marks, markP) {
+  let h = esc(text);
+  h = h.replace(/^(GET|POST|PUT|PATCH|DELETE)\b/gm, '<span class="m">$1</span>');
+  h = h.replace(/(&quot;|")([\w$-]+)(&quot;|")(\s*:)/g, '<span class="k">"$2"</span>$4');
+  h = h.replace(/:\s*"([^"\n]*)"?/g, (m, v) => `: <span class="s">"${v}${m.endsWith('"') ? '"' : ""}</span>`);
+  h = h.replace(/\b(true|false|null)\b/g, '<span class="n">$1</span>');
+  h = h.replace(/(^|\n)(#.*)/g, '$1<span class="c">$2</span>');
+  if (markP > 0) for (const w of marks) h = h.split(w).join(`<mark style="opacity:${markP}">${w}</mark>`);
+  return h;
+}
+function typeInto(win, text, p, marks = [], markP = 0) {
+  const n = Math.floor(text.length * clamp(p));
+  const caret = p > 0 && p < 1 ? '<span style="opacity:.8">▌</span>' : "";
+  win.querySelector("pre").innerHTML = paint(text.slice(0, n), marks, markP) + caret;
+}
+
+const CODE = {
+  n1: "GET /api/sessions",
+  n2: '{ "sessions": [ {\n    "sessionName": "main-line",\n    "status": "CONNECTED" } ] }',
+  p1: 'POST /api/conversations\n{ "sessionName": "main-line",\n  "phone": "971501234567" }\n→ "chat": { "id": "conv_5d0c…" }',
+  p2: 'POST /api/conversations/conv_5d0c…/messages\n{ "text": "Your order 1001 has shipped",\n  "idempotencyKey": "order-1001" }',
+  g1: 'GET /api/conversations?filter=groups&search=Project\n→ "conversations": [ {\n    "id": "conv_9b1f…",\n    "contactName": "Project team" } ]',
+  g2: 'POST /api/conversations/conv_9b1f…/messages\n{ "text": "Meeting at 4 pm",\n  "idempotencyKey": "meeting-1" }',
+};
+
+let TL = null;
+const sceneEl = (id) => $("sc-" + id);
+
+const SCENES = {
+  intro(t, S) {
+    show($("i-mark"), prog(t, 0, 0.7), { scale: 0.6, y: 10 });
+    show($("i-title"), prog(t, 0.25, 0.7));
+    show($("i-sub"), prog(t, S(1).start, 0.6));
+    [["i-p1", 0.0], ["i-p2", 0.45], ["i-p3", 0.9]].forEach(([id, d]) => show($(id), prog(t, S(2).start + d, 0.5)));
+  },
+  idea(t, S) {
+    show($("d-n1"), prog(t, S(1).start - 0.3, 0.6));
+    show($("d-n2"), prog(t, S(1).start + 0.8, 0.6));
+    show($("d-n3"), prog(t, S(2).start - 0.2, 0.6));
+    const a1 = lin(t, S(1).start + 1.2, 1.4), a2 = lin(t, S(2).start + 0.2, 1.4);
+    $("d-a1").style.strokeDashoffset = 196 * (1 - ease(a1));
+    $("d-a2").style.strokeDashoffset = 196 * (1 - ease(a2));
+    $("d-dot1").setAttribute("cx", 312 + 196 * ease(a1)); $("d-dot1").style.opacity = a1 > 0 && a1 < 1 ? 1 : 0;
+    $("d-dot2").setAttribute("cx", 762 + 196 * ease(a2)); $("d-dot2").style.opacity = a2 > 0 && a2 < 1 ? 1 : 0;
+    show($("d-l1"), prog(t, S(1).start + 1.0, 0.5), { y: 8 });
+    show($("d-l2"), prog(t, S(2).start + 0.1, 0.5), { y: 8 });
+    $("d-a3").style.opacity = prog(t, S(2).start + 2.2, 0.8);
+    show($("d-l3"), prog(t, S(2).start + 2.6, 0.6), { y: 8 });
+  },
+  key(t, S) {
+    show($("k-dash"), prog(t, S(0).start, 0.7), { y: 24 });
+    const boxes = [...document.querySelectorAll("#k-opts .box")];
+    boxes.forEach((b, i) => {
+      const on = prog(t, S(1).start + 2.2 + i * 1.5, 0.35);
+      b.style.background = `rgba(15,107,82,${on})`; b.style.borderColor = on > 0.5 ? "#0f6b52" : "#9aa8a0"; b.textContent = on > 0.5 ? "✓" : "";
+    });
+    const press = prog(t, S(1).end - 0.9, 0.2) * (1 - prog(t, S(1).end - 0.6, 0.3));
+    $("k-btn").style.transform = `scale(${1 - 0.07 * press})`; $("k-btn").style.boxShadow = `0 0 0 ${press * 10}px rgba(15,107,82,.18)`;
+    show($("k-key"), prog(t, S(2).start - 0.2, 0.7), { x: 40, y: 10 });
+    show($("k-safe"), prog(t, S(3).start, 0.7), { x: 40, y: 10 });
+  },
+  number(t, S) {
+    show($("n-c1"), prog(t, S(0).start + 1.2, 0.5));
+    typeInto($("n-c1"), CODE.n1, lin(t, S(0).start + 2.2, 1.4));
+    show($("n-c2"), prog(t, S(1).start, 0.5));
+    typeInto($("n-c2"), CODE.n2, lin(t, S(1).start + 0.5, 2.6), ["main-line", "CONNECTED"], prog(t, S(1).start + 3.4, 0.6));
+    show($("n-card"), prog(t, S(1).start + 3.8, 0.7), { x: 40, y: 10 });
+  },
+  person(t, S) {
+    show($("p-c1"), prog(t, S(1).start - 0.2, 0.5));
+    typeInto($("p-c1"), CODE.p1, lin(t, S(1).start + 0.8, 4.6), ["phone"], prog(t, S(1).start + 5.0, 0.5));
+    show($("p-c2"), prog(t, S(2).start - 0.2, 0.5));
+    typeInto($("p-c2"), CODE.p2, lin(t, S(2).start + 0.3, 2.2), ["idempotencyKey"], prog(t, S(3).start + 0.6, 0.5));
+    show($("p-phone"), prog(t, S(2).start + 1.4, 0.7), { x: 50, y: 10 });
+    show($("p-b1"), prog(t, S(2).end - 0.6, 0.5), { y: 14 });
+    show($("p-note"), prog(t, S(3).start + 1.8, 0.6), { y: -10 });
+  },
+  group(t, S) {
+    show($("g-c1"), prog(t, S(1).start - 0.2, 0.5));
+    typeInto($("g-c1"), CODE.g1, lin(t, S(1).start + 0.6, 3.0), ["conv_9b1f…"], prog(t, S(1).start + 3.8, 0.5));
+    show($("g-c2"), prog(t, S(2).start - 0.2, 0.5));
+    typeInto($("g-c2"), CODE.g2, lin(t, S(2).start + 0.3, 2.2));
+    show($("g-phone"), prog(t, S(0).start + 0.4, 0.7), { x: 50, y: 10 });
+    show($("g-b1"), prog(t, S(2).end - 0.5, 0.5), { y: 14 });
+  },
+  more(t, S) {
+    const s = S(0), d = s.end - s.start;
+    show($("m-h"), prog(t, s.start, 0.6));
+    [0.1, 0.30, 0.50, 0.70].forEach((f, i) => show($("m-t" + (i + 1)), prog(t, s.start + d * f, 0.55), { y: 30, scale: 0.9 }));
+  },
+  rules(t, S) {
+    show($("r-h"), prog(t, S(0).start, 0.6));
+    show($("r-1"), prog(t, S(1).start, 0.6), { y: 30 });
+    show($("r-2"), prog(t, S(2).start, 0.6), { y: 30 });
+    show($("r-3"), prog(t, S(3).start, 0.6), { y: 30 });
+  },
+  start(t, S) {
+    show($("s-tabs"), prog(t, S(0).start - 0.3, 0.6));
+    const hot = prog(t, S(0).start + 1.8, 0.5);
+    const d = $("s-docs"); d.style.background = `rgba(15,107,82,${hot})`; d.style.color = hot > 0.5 ? "#fff" : "#4a5750";
+    show($("s-card"), prog(t, S(1).start - 0.2, 0.6));
+    const pulse = 0.5 + 0.5 * Math.sin(t * 5);
+    $("s-dl").style.boxShadow = prog(t, S(1).start + 1.0, 0.4) * (1 - prog(t, S(2).start, 0.3)) > 0.5 ? `0 0 0 ${6 + pulse * 8}px rgba(15,107,82,.18)` : "none";
+    $("s-end").style.opacity = prog(t, S(2).start + 0.4, 0.8);
+  },
+};
+const CHIPS = { key: "Step 1", number: "Step 2", person: "Step 3", group: "Step 3 · groups" };
+
+window.setTimeline = (tl) => { TL = tl; };
+window.renderAt = (t) => {
+  const sc = TL.scenes;
+  sc.forEach((s, i) => {
+    const el = sceneEl(s.id);
+    const fadeIn = i === 0 ? 1 : prog(t, s.start - 0.9, 0.5);
+    const fadeOut = i === sc.length - 1 ? 1 : 1 - prog(t, s.end + 0.15, 0.5);
+    const o = Math.min(fadeIn, fadeOut);
+    el.style.opacity = o; el.style.visibility = o > 0.001 ? "visible" : "hidden";
+    if (o > 0.001) SCENES[s.id](t, (i2) => s.sentences[i2]);
+  });
+  const cur = sc.find((s) => t >= s.start - 0.9 && t <= s.end + 0.6);
+  const chip = $("chip");
+  chip.textContent = cur && CHIPS[cur.id] ? CHIPS[cur.id] : "";
+  chip.style.opacity = cur && CHIPS[cur.id] ? 1 : 0;
+  let line = null;
+  for (const s of sc) for (const x of s.sentences) if (t >= x.start - 0.05 && t <= x.end + 0.4) line = x;
+  const cap = $("cap");
+  if (line) { cap.textContent = line.text; cap.style.opacity = Math.min(prog(t, line.start - 0.05, 0.25), 1 - prog(t, line.end + 0.1, 0.3)); } else cap.style.opacity = 0;
+  $("bar").firstElementChild.style.width = (100 * t / TL.total) + "%";
+};
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+{
+  "title": "How the Scriwo API works",
+  "scenes": [
+    { "id": "intro", "sentences": [
+      { "text": "Welcome to Scriwo.", "say": "Welcome to Scriwo." },
+      { "text": "In this short video, you will see how the Scriwo API works, step by step.", "say": "In this short video, you will see how the Scriwo A P I works, step by step." },
+      { "text": "An API lets your own software send WhatsApp messages and read your chats, without anyone typing.", "say": "An A P I lets your own software send WhatsApp messages and read your chats, without anyone typing." }
+    ]},
+    { "id": "idea", "sentences": [
+      { "text": "Here is the idea in one picture.", "say": "Here is the idea in one picture." },
+      { "text": "Your software, like a shop website or an app, sends a small request to Scriwo.", "say": "Your software, like a shop website or an app, sends a small request to Scriwo." },
+      { "text": "Scriwo sends the message on WhatsApp, and tells you what happened.", "say": "Scriwo sends the message on WhatsApp, and tells you what happened." }
+    ]},
+    { "id": "key", "sentences": [
+      { "text": "Step one. Make an API key.", "say": "Step one. Make an A P I key." },
+      { "text": "In your dashboard, open Developers, then API keys, and choose what the key may do.", "say": "In your dashboard, open Developers, then A P I keys, and choose what the key may do." },
+      { "text": "The key is shown only once, so copy it and keep it safe.", "say": "The key is shown only once, so copy it and keep it safe." },
+      { "text": "It works like a password. Never share it in public.", "say": "It works like a password. Never share it in public." }
+    ]},
+    { "id": "number", "sentences": [
+      { "text": "Step two. Find the WhatsApp number you want to send from.", "say": "Step two. Find the WhatsApp number you want to send from." },
+      { "text": "Ask Scriwo for your numbers. Each number has a name, and it should say connected.", "say": "Ask Scriwo for your numbers. Each number has a name, and it should say connected." }
+    ]},
+    { "id": "person", "sentences": [
+      { "text": "Step three. Send a message to a person.", "say": "Step three. Send a message to a person." },
+      { "text": "First, open the chat with their phone number. Use the country code, and digits only.", "say": "First, open the chat with their phone number. Use the country code, and digits only." },
+      { "text": "Then send your text into that chat.", "say": "Then send your text into that chat." },
+      { "text": "Add a unique key to every message. If you send the same key twice, the message goes only once.", "say": "Add a unique key to every message. If you send the same key twice, the message goes only once." }
+    ]},
+    { "id": "group", "sentences": [
+      { "text": "Sending to a group is just as easy.", "say": "Sending to a group is just as easy." },
+      { "text": "Search for the group by its name, and take its chat ID.", "say": "Search for the group by its name, and take its chat I D." },
+      { "text": "Then send your text into that chat, the same way.", "say": "Then send your text into that chat, the same way." }
+    ]},
+    { "id": "more", "sentences": [
+      { "text": "You can also send pictures and documents, read your chats, search messages, and manage your contacts and labels.", "say": "You can also send pictures and documents, read your chats, search messages, and manage your contacts and labels." }
+    ]},
+    { "id": "rules", "sentences": [
+      { "text": "A few simple rules.", "say": "A few simple rules." },
+      { "text": "You can send up to 60 messages a minute.", "say": "You can send up to sixty messages a minute." },
+      { "text": "Only message people who expect to hear from you.", "say": "Only message people who expect to hear from you." },
+      { "text": "And if a message shows uncertain, check that your number is connected before you send it again.", "say": "And if a message shows uncertain, check that your number is connected before you send it again." }
+    ]},
+    { "id": "start", "sentences": [
+      { "text": "To get started, open Developers, then API docs.", "say": "To get started, open Developers, then A P I docs." },
+      { "text": "Download the Postman collection, paste your key, and send your first message in a few minutes.", "say": "Download the Postman collection, paste your key, and send your first message in a few minutes." },
+      { "text": "Thank you for using Scriwo.", "say": "Thank you for using Scriwo." }
+    ]}
+  ]
+}
