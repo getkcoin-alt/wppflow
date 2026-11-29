@@ -16,10 +16,10 @@ const view = (canManage: boolean) =>
   );
 
 describe("developer guide access", () => {
-  it("gives employees the API tester and SDK samples only", () => {
+  it("gives employees the API tester and the Postman collection only", () => {
     view(false);
     expect(screen.getByText("API tester")).toBeTruthy();
-    expect(screen.getByText("SDKs")).toBeTruthy();
+    expect(screen.getByText("Postman & examples")).toBeTruthy();
     expect(screen.queryByText("API keys")).toBeNull();
     expect(screen.queryByText("Webhooks")).toBeNull();
   });

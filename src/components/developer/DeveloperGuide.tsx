@@ -15,6 +15,14 @@ import { Field, Notice, Page, PageHeader, Pill, Segmented } from "../ui/Page";
 import { btn, inputCls, textareaCls } from "../ui/styles";
 import { OtpStudio } from "./otp/OtpStudio";
 import { AgentsStudio } from "./agents/AgentsStudio";
+import { PostmanCard } from "./postman/PostmanCard";
+/** What a key may be given: the server's three scopes, in words */
+const KEY_SCOPES: [string, string, string][] = [
+  ["inbox", "Chats and messages", "Read chats, message people and groups, send files"],
+  ["contacts", "Contacts and labels", "List, create, change and label contacts"],
+  ["sessions", "Your WhatsApp numbers", "See which numbers are connected (read only)"],
+];
+
 export function DeveloperGuide({
   activeDevTab,
   onSelectDevTab,
@@ -42,6 +50,8 @@ export function DeveloperGuide({
     [secret, setSecret] = useState(""),
     [output, setOutput] = useState(""),
     [duration, setDuration] = useState<number | null>(null),
+    // what a new key may do: chats and numbers are what the Postman collection needs to send a first message
+    [keyScopes, setKeyScopes] = useState<string[]>(["inbox", "sessions"]),
     [busy, setBusy] = useState(false);
   const keys = useQuery({
     queryKey: ["keys", tenant],
@@ -65,7 +75,7 @@ export function DeveloperGuide({
       setBusy(false);
     }
   };
-  // Free OTP is for every plan; the API tester, SDKs, keys and webhooks are the Business plan's, and say so instead of showing
+  // Free OTP is for every plan; the API tester, Postman collection, keys and webhooks are the Business plan's, and say so instead of showing
   const tabs = DEV_TABS.filter((t) => (!t.manager || canManage) && (t.key === "otp" || !apiPlan));
   const tab = apiPlan ? "otp" : activeDevTab;
   const card = "card p-5 sm:p-7";
@@ -194,35 +204,52 @@ export function DeveloperGuide({
         {tab === "keys" && (
           <div className="space-y-4">
             <form
-              className={`${card} grid gap-3 md:grid-cols-[1fr_200px_auto]`}
+              className={`${card} space-y-4`}
               onSubmit={(e) => {
                 e.preventDefault();
                 const f = new FormData(e.currentTarget);
                 void run(async () => {
+                  if (!keyScopes.length) throw new Error("Choose at least one thing the key may do.");
                   const result = await apiPost("/api/workspace/keys", {
                     name: f.get("name"),
-                    scopes: [f.get("scope")],
+                    scopes: keyScopes,
                   });
                   setSecret(result.key);
                   await qc.invalidateQueries({ queryKey: ["keys", tenant] });
                 });
               }}
             >
-              <input
-                required
-                name="name"
-                aria-label="Key name"
-                placeholder="Key name"
-                className={inputCls}
-              />
-              <select name="scope" aria-label="Scope" className={inputCls}>
-                <option value="inbox">Inbox</option>
-                <option value="contacts">Contacts</option>
-                <option value="sessions">Sessions (read)</option>
-              </select>
-              <button disabled={busy} className={`${btn("primary")} !h-12`}>
-                Create key
-              </button>
+              <div className="grid gap-3 md:grid-cols-[1fr_auto]">
+                <input
+                  required
+                  name="name"
+                  aria-label="Key name"
+                  placeholder="Key name"
+                  className={inputCls}
+                />
+                <button disabled={busy} className={`${btn("primary")} !h-12`}>
+                  Create key
+                </button>
+              </div>
+              <fieldset>
+                <legend className="text-[13px] font-medium text-fg-2 mb-1.5">What may this key do?</legend>
+                <div className="grid gap-2 sm:grid-cols-3">
+                  {KEY_SCOPES.map(([key, title, text]) => (
+                    <label key={key} className="min-h-11 rounded-2xl bg-surface-2 px-4 py-3 flex items-start gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        className="mt-1"
+                        checked={keyScopes.includes(key)}
+                        onChange={(e) => setKeyScopes(e.target.checked ? [...keyScopes, key] : keyScopes.filter((k) => k !== key))}
+                      />
+                      <span>
+                        <span className="block text-[14px] font-medium text-fg">{title}</span>
+                        <span className="block text-[12.5px] text-fg-3">{text}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
             </form>
             {keys.error && <Notice tone="error">{keys.error.message}</Notice>}
             <ul className="space-y-2">
@@ -371,6 +398,14 @@ export function DeveloperGuide({
         )}
 
         {tab === "sdks" && (
+          <>
+            <PostmanCard
+              canManage={canManage}
+              onOpenKeys={() => {
+                setSecret("");
+                onSelectDevTab("keys");
+              }}
+            />
           <div className={`${card} space-y-4`}>
             <h2 className="text-[20px] font-semibold">
               Authenticated API examples
@@ -381,6 +416,7 @@ export function DeveloperGuide({
             </p>
             <pre className="overflow-auto rounded-2xl bg-surface-2 p-4 font-mono text-[12.5px] text-fg-2">{`curl '${resolveEndpoint("/api/contacts")}' \\\n  -H 'Authorization: Bearer YOUR_CONTACTS_API_KEY'\n\nconst response = await fetch('${resolveEndpoint("/api/contacts")}', {\n  headers: {Authorization: 'Bearer YOUR_CONTACTS_API_KEY'}\n});\nconst contacts = await response.json();`}</pre>
           </div>
+          </>
         )}
         {apiPlan && (
           <div className="card p-5 sm:p-6 flex flex-wrap items-center gap-4">
@@ -391,8 +427,8 @@ export function DeveloperGuide({
               <h2 className="text-[16px] font-semibold text-fg">{lapsed ? "The other developer tools are off until the payment is received" : "More developer tools are part of the Business plan"}</h2>
               <p className="text-[14px] text-fg-2 mt-0.5">
                 {lapsed
-                  ? `Payment for your ${apiPlan} plan is overdue, so AI agent access, API keys, webhooks, the API tester and SDK samples are switched off. Nothing has been deleted. Free OTP keeps working.`
-                  : `Your company is on the ${apiPlan} plan. Business adds AI agent access, API keys, signed webhooks, the API tester and SDK samples for connecting your own systems. Free OTP works on every plan.`}
+                  ? `Payment for your ${apiPlan} plan is overdue, so AI agent access, API keys, webhooks, the API tester and Postman collection are switched off. Nothing has been deleted. Free OTP keeps working.`
+                  : `Your company is on the ${apiPlan} plan. Business adds AI agent access, API keys, signed webhooks, the API tester and Postman collection for connecting your own systems. Free OTP works on every plan.`}
                 {onOpenPlan ? "" : " Ask your company's owner or an administrator to change the plan."}
               </p>
             </div>
