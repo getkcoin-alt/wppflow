@@ -87,7 +87,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   );
 }
 
-export function CtaBand({ title = "Try Scriwo with your own team", body = "Start a 14-day free trial of the Growth plan. No card needed: sign up, link your number and invite your team.", cta = { href: trialUrl(), label: TRIAL_LABEL } }: { title?: string; body?: string; cta?: { href: string; label: string } }) {
+export function CtaBand({ title = "Try Scriwo with your own team", body = "Start a 14-day free trial of the Growth plan. No card needed: sign up, link your number and invite your team.", cta = { href: trialUrl(), label: TRIAL_LABEL }, tracking = {} }: { title?: string; body?: string; cta?: { href: string; label: string }; tracking?: Record<string, string> }) {
   return (
     <Container className="mt-24">
       <div data-reveal className="relative overflow-hidden rounded-4xl bg-[#1e2227] px-6 py-14 text-white sm:px-14">
@@ -98,7 +98,7 @@ export function CtaBand({ title = "Try Scriwo with your own team", body = "Start
           <h2 className="text-3xl sm:text-4xl">{title}</h2>
           <p className="mt-4 text-lg text-white/75">{body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={cta.href} {...trackAttrs(cta.href.startsWith("/contact") ? "demo_click" : "trial_click", { place: "cta-band" })} className="btn bg-white text-[#0a0b0c] hover:bg-white/90">
+            <a href={cta.href} {...trackAttrs(cta.href.startsWith("/contact") ? "demo_click" : "trial_click", { place: "cta-band", ...tracking })} className="btn bg-white text-[#0a0b0c] hover:bg-white/90">
               {cta.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link href="/pricing" className="btn border border-white/20 text-white hover:bg-white/10">See plans</Link>

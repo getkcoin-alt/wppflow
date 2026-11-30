@@ -296,6 +296,42 @@
       "https://www.scriwo.com/#website"
     ]
   },
+  "/blog/test-whatsapp-crm-before-buying": {
+    "title": [
+      "How to test a WhatsApp CRM before you buy: a team checklist | Scriwo"
+    ],
+    "h1": [
+      "How to test a WhatsApp CRM before you buy: a team checklist"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/blog/test-whatsapp-crm-before-buying"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "SoftwareApplication",
+      "SpeakableSpecification",
+      "WebPage",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
   "/blog/whatsapp-business-multiple-users": {
     "title": [
       "WhatsApp Business with multiple users: the options for teams in 2026 | Scriwo"
@@ -305,6 +341,42 @@
     ],
     "canonical": [
       "https://www.scriwo.com/blog/whatsapp-business-multiple-users"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "SoftwareApplication",
+      "SpeakableSpecification",
+      "WebPage",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/blog/whatsapp-car-dealership-lead-follow-up": {
+    "title": [
+      "WhatsApp lead follow-up for car dealerships: enquiry to test drive | Scriwo"
+    ],
+    "h1": [
+      "WhatsApp lead follow-up for car dealerships: enquiry to test drive"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/blog/whatsapp-car-dealership-lead-follow-up"
     ],
     "robots": [
       [
@@ -531,6 +603,601 @@
     "hreflang": [],
     "schema_types": [
       "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/driving-luxury-real-estate-growth": {
+    "title": [
+      "Driving Luxury Real Estate Growth | Case Study | Scriwo"
+    ],
+    "h1": [
+      "Driving Luxury Real Estate Growth"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/driving-luxury-real-estate-growth"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/finwave-modernizing-fintech-infrastructure": {
+    "title": [
+      "FINWAVE: Modernizing Fintech Infrastructure | Case Study | Scriwo"
+    ],
+    "h1": [
+      "FINWAVE: Modernizing Fintech Infrastructure"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/finwave-modernizing-fintech-infrastructure"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/from-empty-beds-to-full-occupancy": {
+    "title": [
+      "From Empty Beds to Full Occupancy | Case Study | Scriwo"
+    ],
+    "h1": [
+      "From Empty Beds to Full Occupancy"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/from-empty-beds-to-full-occupancy"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/from-expensive-clicks-to-predictable-revenue": {
+    "title": [
+      "From Expensive Clicks to Predictable Revenue | Case Study | Scriwo"
+    ],
+    "h1": [
+      "From Expensive Clicks to Predictable Revenue"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/from-expensive-clicks-to-predictable-revenue"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/from-hr-chaos-to-complete-control": {
+    "title": [
+      "From HR Chaos to Complete Control | Case Study | Scriwo"
+    ],
+    "h1": [
+      "From HR Chaos to Complete Control"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/from-hr-chaos-to-complete-control"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/from-learning-theory-to-landing-a-tech-career": {
+    "title": [
+      "From Learning Theory to Landing a Tech Career | Case Study | Scriwo"
+    ],
+    "h1": [
+      "From Learning Theory to Landing a Tech Career"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/from-learning-theory-to-landing-a-tech-career"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/from-long-queues-to-digital-success": {
+    "title": [
+      "From Long Queues to Digital Success | Case Study | Scriwo"
+    ],
+    "h1": [
+      "From Long Queues to Digital Success"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/from-long-queues-to-digital-success"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/from-missed-appointments-to-10-000-confirmed-bookings": {
+    "title": [
+      "From Missed Appointments to 10,000+ Confirmed Bookings | Case Study | Scriwo"
+    ],
+    "h1": [
+      "From Missed Appointments to 10,000+ Confirmed Bookings"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/from-missed-appointments-to-10-000-confirmed-bookings"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/from-school-administration-chaos-to-complete-digital-management": {
+    "title": [
+      "From School Administration Chaos to Complete Digital Management | Case Study | Scriwo"
+    ],
+    "h1": [
+      "From School Administration Chaos to Complete Digital Management"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/from-school-administration-chaos-to-complete-digital-management"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/how-farout-turkey-generated-1-700-travel-inquiries": {
+    "title": [
+      "How Farout Turkey Generated 1,700+ Travel Inquiries and Reduced Cost Per Lead by 55% | Case Study | Scriwo"
+    ],
+    "h1": [
+      "How Farout Turkey Generated 1,700+ Travel Inquiries and Reduced Cost Per Lead by 55%"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/how-farout-turkey-generated-1-700-travel-inquiries"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/how-fitboutique-increased-product-inquiries-by-187": {
+    "title": [
+      "How FitBoutique Increased Product Inquiries by 187% | Case Study | Scriwo"
+    ],
+    "h1": [
+      "How FitBoutique Increased Product Inquiries by 187%"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/how-fitboutique-increased-product-inquiries-by-187"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/how-moustache-republic-increased-qualified-inquiries-by-189": {
+    "title": [
+      "How Moustache Republic Increased Qualified Inquiries by 189% | Case Study | Scriwo"
+    ],
+    "h1": [
+      "How Moustache Republic Increased Qualified Inquiries by 189%"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/how-moustache-republic-increased-qualified-inquiries-by-189"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/how-roha-increased-qualified-b2b-inquiries-by-4x": {
+    "title": [
+      "How ROHA Increased Qualified B2B Inquiries by 4X | Case Study | Scriwo"
+    ],
+    "h1": [
+      "How ROHA Increased Qualified B2B Inquiries by 4X"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/how-roha-increased-qualified-b2b-inquiries-by-4x"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/how-scriwo-generated-87-demo-bookings-through-performance": {
+    "title": [
+      "How Scriwo Generated 87 Demo Bookings Through Performance Marketing | Case Study | Scriwo"
+    ],
+    "h1": [
+      "How Scriwo Generated 87 Demo Bookings Through Performance Marketing"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/how-scriwo-generated-87-demo-bookings-through-performance"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/how-shangri-la-increased-direct-bookings-by-138": {
+    "title": [
+      "How Shangri-La Increased Direct Bookings by 138% and Cut Acquisition Costs by 48% | Case Study | Scriwo"
+    ],
+    "h1": [
+      "How Shangri-La Increased Direct Bookings by 138% and Cut Acquisition Costs by 48%"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/how-shangri-la-increased-direct-bookings-by-138"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/how-stelo-is-transforming-the-way-students-access": {
+    "title": [
+      "How Stelo is Transforming the Way Students Access Quality Study Resources | Case Study | Scriwo"
+    ],
+    "h1": [
+      "How Stelo is Transforming the Way Students Access Quality Study Resources"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/how-stelo-is-transforming-the-way-students-access"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies/how-synopsys-built-a-predictable-enterprise-lead-generation": {
+    "title": [
+      "How Synopsys Built a Predictable Enterprise Lead Generation Engine | Case Study | Scriwo"
+    ],
+    "h1": [
+      "How Synopsys Built a Predictable Enterprise Lead Generation Engine"
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies/how-synopsys-built-a-predictable-enterprise-lead-generation"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/case-studies": {
+    "title": [
+      "Case Studies — Software and Growth Results by Scriza, the Team Behind Scriwo | Scriwo"
+    ],
+    "h1": [
+      "Results delivered by the team behind Scriwo."
+    ],
+    "canonical": [
+      "https://www.scriwo.com/case-studies"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Article",
+      "BreadcrumbList",
+      "CollectionPage",
       "ContactPoint",
       "Country",
       "ListItem",
@@ -1630,6 +2297,45 @@
       "PostalAddress",
       "PropertyValue",
       "Question",
+      "WebSite"
+    ],
+    "schema_ids": [
+      "https://www.scriwo.com/#organization",
+      "https://www.scriwo.com/#website"
+    ]
+  },
+  "/free-whatsapp-otp": {
+    "title": [
+      "Free WhatsApp OTP API — Code for Node.js, Python, PHP, Java, cURL | Scriwo"
+    ],
+    "h1": [
+      "Verification codes on WhatsApp, free on every plan."
+    ],
+    "canonical": [
+      "https://www.scriwo.com/free-whatsapp-otp"
+    ],
+    "robots": [
+      [
+        "robots",
+        "index, follow, max-image-preview:large, max-snippet:-1"
+      ]
+    ],
+    "hreflang": [],
+    "schema_types": [
+      "Answer",
+      "BreadcrumbList",
+      "ContactPoint",
+      "Country",
+      "FAQPage",
+      "HowTo",
+      "HowToStep",
+      "ListItem",
+      "Organization",
+      "PostalAddress",
+      "PropertyValue",
+      "Question",
+      "SpeakableSpecification",
+      "WebPage",
       "WebSite"
     ],
     "schema_ids": [

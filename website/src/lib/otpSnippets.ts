@@ -136,7 +136,7 @@ export function widgetSnippet({ base, key, api }: { base: string; key?: string; 
       // phone: "${PHONE}",   // already know the number? Pass it and the person only types the code
       onVerified: function (result) {
         // result.proof: send it to your server with the form (see "Check it on your server")
-        document.getElementById("verify-phone").textContent = "Phone verified";
+        document.getElementById("verify-phone").textContent = "Code accepted — verify the proof on your server";
       },
     });
   });
