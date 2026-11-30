@@ -1,3 +1,4 @@
+import { OTP_OFFER, OTP_QUOTA, OTP_FIT, OTP_SECURITY, OTP_USES } from "@/content/otp";
 import { GETTING_STARTED } from "@/content/getting-started";
 import { SITE, absolute } from "@/lib/site";
 import { FEATURES } from "@/content/features";
@@ -47,7 +48,9 @@ export async function GET() {
     `- [हिन्दी (India)](${absolute("/hi")})`,
     "",
     "## Free WhatsApp OTP",
-    `- [Free WhatsApp OTP](${absolute("/free-whatsapp-otp")}): one-time codes on WhatsApp from your own number, free on every plan (100 a day, 1,000 a month). Eight uses: sign in, sign up, password reset, payment, delivery, booking, account change, verify my number. Messages in English, Hindi and Arabic. Code for Node.js, Python, PHP, Java, cURL, no-code tools and a web widget.`,
+    `- [Free WhatsApp OTP](${absolute("/free-whatsapp-otp")}): ${OTP_OFFER} Uses: ${OTP_USES.map((u) => u.title).join(", ")}. Messages in English, Hindi and Arabic. Code for Node.js, Python, PHP, Java, cURL, no-code tools and a web widget.`,
+    OTP_QUOTA, OTP_FIT, OTP_SECURITY,
+    `- [WhatsApp OTP API quickstart](${absolute("/blog/whatsapp-otp-api-quickstart")})`,
     "",
     "## Case studies",
     `- [Case studies](${absolute("/case-studies")}): projects delivered by Scriza Private Limited, the company behind Scriwo, from scriza.in.`,

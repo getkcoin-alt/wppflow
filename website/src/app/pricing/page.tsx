@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OTP_OFFER } from "@/content/otp";
 import Link from "next/link";
 import { Info } from "lucide-react";
 import { Container, PageHero, FaqList, CtaBand, Crumbs, SectionTitle } from "@/components/ui";
@@ -66,6 +67,7 @@ export default async function PricingPage() {
           </p>
         )}
         <PricingGrid catalogue={catalogue} checkout={checkout} />
+        <p className="mt-6 text-sm text-fg-2">{OTP_OFFER} <Link href="/free-whatsapp-otp" className="text-brand hover:underline">See Free WhatsApp OTP limits and setup.</Link></p>
       </Container>
       <Container className="mt-24">
         <SectionTitle eyebrow="Questions" title="Pricing FAQ" />

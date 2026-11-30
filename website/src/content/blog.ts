@@ -1,3 +1,5 @@
+import { OTP_OFFER, OTP_QUOTA, OTP_FIT, OTP_SECURITY } from "./otp";
+
 export type Post = {
   slug: string;
   title: string;
@@ -16,6 +18,23 @@ export type Post = {
 };
 
 export const POSTS: Post[] = [
+  {
+    slug: "whatsapp-otp-api-quickstart",
+    title: "WhatsApp OTP API quickstart: send and verify a code on your server",
+    description: "Build a WhatsApp phone verification flow with Scriwo's free OTP API, test keys, send and verify endpoints, retry handling and secure server-side verification.",
+    keyword: "WhatsApp OTP API quickstart",
+    published: "2026-11-30",
+    readingMinutes: 5,
+    answer: `${OTP_OFFER} Start with a test key, send a request, store its ID against the intended session on your server, then verify the submitted code. ${OTP_SECURITY}`,
+    sections: [
+      { heading: "1. Create a test key", body: ["Open Developers → Free OTP in your Scriwo workspace and create a test secret key. Keep it in a server environment variable. Test mode sends no messages and always accepts the test code 123456; it cannot check live codes.", OTP_QUOTA], links: [{ href: "/free-whatsapp-otp", label: "Free WhatsApp OTP setup and language examples" }] },
+      { heading: "2. Send a request and store its ID", body: ["Make a server-side POST to https://app.scriwo.com/api/otp/send with Authorization: Bearer YOUR_SECRET_KEY, Content-Type: application/json and the recipient phone in international format. An optional reference can identify your transaction. Use an Idempotency-Key when retrying the same intended request.", "A 201 response means sent; 202 means delivery is uncertain, not that you should automatically send again. Record the returned id and expiry with your intended session and check GET /api/otp/requests/:id if needed."] },
+      { heading: "3. Verify on the server", body: ["When the user submits the code, POST to https://app.scriwo.com/api/otp/verify with the stored id and the code. Only complete the intended action when the response has valid: true and the request belongs to that session. A valid: false response is a normal outcome, not a server error.", OTP_SECURITY], links: [{ href: "/security", label: "Scriwo security information" }] },
+      { heading: "4. Handle failures and resend safely", body: ["For wrong_code, show a useful error without exposing secrets. expired, too_many_attempts, already_used, superseded and not_sent need appropriate recovery; do not reuse a consumed code. A 429 can include retryAfter or a quota reset time. Handle no_number_connected or number_offline, delivery_failed and not_on_whatsapp without assuming delivery."], list: ["Never automatically resend an uncertain request.", "Do not log authentication codes, proofs or secret keys.", "Offer an independent recovery path when WhatsApp is unavailable."] },
+      { heading: "5. Move from test to live", body: ["Link a sender number, create a live secret key, replace the test key and test a real flow with a recipient you control. For a widget, verify the one-use proof on the server or use the trusted signed otp.verified webhook before allowing access.", OTP_FIT], links: [{ href: "/developers", label: "Scriwo developer resources" }, { href: "/compare/scriwo-vs-whatsapp-api-platforms", label: "Compare linked devices and official API platforms" }, { href: "/free-whatsapp-otp", label: "Full free OTP API examples and FAQ" }] },
+    ],
+    related: ["whatsapp-api-and-webhooks"],
+  },
   {
     slug: "how-to-manage-whatsapp-for-a-sales-team",
     title: "How to manage WhatsApp for a sales team (without sharing one phone)",

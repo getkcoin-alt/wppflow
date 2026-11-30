@@ -1,3 +1,4 @@
+import { OTP_OFFER, OTP_QUOTA, OTP_FIT, OTP_SECURITY, OTP_USES, OTP_STEPS, OTP_REASONS, OTP_FAQS } from "@/content/otp";
 import { GETTING_STARTED } from "@/content/getting-started";
 import { SITE, absolute } from "@/lib/site";
 import { FEATURES } from "@/content/features";
@@ -45,6 +46,11 @@ export async function GET() {
   out.push(...RIWO_ACTIONS.map((a) => `- ${a.title}: ${a.body}`), "", "How to use it:", ...RIWO_STEPS.map((s, i) => `${i + 1}. ${s}`), "");
   out.push("What Riwo can do on its own, when an owner switches it on:", ...RIWO_AUTOMATIC.map((a) => `- ${a.title}: ${a.body}`), "");
   out.push(...RIWO_FAQS.flatMap((q) => [`Q: ${q.q}`, `A: ${q.a}`]), "");
+  out.push("## Free WhatsApp OTP", `URL: ${absolute("/free-whatsapp-otp")}`, "", OTP_OFFER, OTP_QUOTA, OTP_FIT, OTP_SECURITY, "",
+    ...OTP_STEPS.map((s, i) => `${i + 1}. ${s.title}: ${s.body}`), "",
+    ...OTP_USES.map((u) => `- ${u.title}: ${u.blurb}`), "",
+    ...OTP_REASONS.map((r) => `- ${r.reason}: ${r.meaning}`), "",
+    ...OTP_FAQS.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`]), "");
   for (const f of FEATURES) {
     out.push(`## ${f.title}`, `URL: ${absolute(`/features/${f.slug}`)}`, "", f.summary, "");
     out.push(...f.points.map((p) => `- ${p.title}: ${p.body}`), "", "How it works:", ...f.howTo.map((s, i) => `${i + 1}. ${s}`), "");

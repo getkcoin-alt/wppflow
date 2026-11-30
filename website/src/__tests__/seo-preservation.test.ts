@@ -2,6 +2,7 @@ import { describe, expect, it, vi, afterEach } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { allRoutes } from "@/lib/routes";
+import { OTP_OFFER, OTP_QUOTA, OTP_FIT, OTP_SECURITY, OTP_FAQS, OTP_REASONS } from "@/content/otp";
 import { POSTS } from "@/content/blog";
 import { GENERAL_FAQS } from "@/content/faqs";
 import { GETTING_STARTED } from "@/content/getting-started";
@@ -31,6 +32,18 @@ describe("conservative search improvements", () => {
       expect(text).toContain(url);
     }
     expect(text).toContain("https://www.scriwo.com/security");
+  });
+  it("keeps OTP facts and the quickstart discoverable and consistent", async () => {
+    const short = await (await shortFacts()).text();
+    const full = await (await fullFacts()).text();
+    const guide = "https://www.scriwo.com/blog/whatsapp-otp-api-quickstart";
+    for (const content of [short, full]) {
+      for (const fact of [OTP_OFFER, OTP_QUOTA, OTP_FIT, OTP_SECURITY, guide]) expect(content).toContain(fact);
+    }
+    for (const faq of OTP_FAQS) { expect(full).toContain(faq.q); expect(full).toContain(faq.a); }
+    for (const reason of OTP_REASONS) expect(full).toContain(reason.reason);
+    expect(sitemap().map((r) => r.url)).toContain(guide);
+    expect(POSTS.find((p) => p.slug === "whatsapp-otp-api-quickstart")?.sections.flatMap((s) => s.links || []).some((l) => l.href === "/free-whatsapp-otp")).toBe(true);
   });
   it("keeps signup answers consistent for people and AI readers", async () => {
     const short = await (await shortFacts()).text();

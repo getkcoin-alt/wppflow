@@ -8,6 +8,7 @@ import { industryBySlug } from "@/content/industries";
 import { GuideLinks } from "@/components/GuideLinks";
 import { featureBySlug } from "@/content/features";
 import { absolute } from "@/lib/site";
+import { signupUrl } from "@/lib/signup";
 import { speakable } from "@/lib/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -99,7 +100,9 @@ export default async function PostPage({ params }: Props) {
         title="Keep reading"
         posts={[...(p.industries ?? []).flatMap((s) => guidesFor({ industry: s, exclude: p.slug })), ...guidesFor({ country: p.country, exclude: p.slug }), ...POSTS.filter((o) => o.slug !== p.slug)].filter((o, n, all) => all.findIndex((q) => q.slug === o.slug) === n)}
       />
-      <CtaBand />
+      {p.slug === "whatsapp-otp-api-quickstart"
+        ? <CtaBand title="Try the free WhatsApp OTP API" body="Create your free account and start with a test key before sending real codes." cta={{ href: signupUrl("free"), label: "Get free OTP" }} tracking={{ place: "otp-quickstart", intent: "otp", plan: "free" }} />
+        : <CtaBand />}
     </>
   );
 }

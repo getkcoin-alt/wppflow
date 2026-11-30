@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OTP_OFFER } from "@/content/otp";
 import Link from "next/link";
 import { Container, PageHero, Crumbs, CtaBand } from "@/components/ui";
 import { trackAttrs } from "@/lib/analytics";
@@ -42,6 +43,9 @@ export default function DevelopersPage() {
         ].map(([t, b]) => (
           <div key={t} className="card p-6"><h2 className="text-lg">{t}</h2><p className="mt-2 text-sm text-fg-2">{b}</p></div>
         ))}
+      </Container>
+      <Container className="mt-10">
+        <div className="card p-6"><h2 className="text-xl">Free WhatsApp OTP API</h2><p className="mt-3 text-fg-2">{OTP_OFFER}</p><div className="mt-4 flex flex-wrap gap-4"><Link href="/free-whatsapp-otp" className="text-brand hover:underline">Explore free OTP and code samples</Link><Link href="/blog/whatsapp-otp-api-quickstart" className="text-brand hover:underline">API quickstart</Link></div></div>
       </Container>
       <Container className="mt-16">
         <h2 className="text-2xl">Verifying a webhook</h2>
