@@ -9,6 +9,7 @@ import { LEGAL } from "@/lib/legal";
 import { RIWO } from "@/content/riwo";
 import { GENERAL_FAQS } from "@/content/faqs";
 import { getCatalogue } from "@/lib/catalogue";
+import { EXPLAINER, SHORT, VIDEO_ANSWER, mp4Of } from "@/content/video";
 
 // Prices come from the product and are looked at again every five minutes.
 export const revalidate = 300;
@@ -38,6 +39,9 @@ export async function GET() {
     "",
     "## Scriwo Homes",
     `- [Scriwo Homes](${absolute("/homes")}): Scriwo for property agencies at homes.scriwo.com. Qualifies buyers and renters on WhatsApp, opens and assigns leads in a property pipeline, matches listings by rule, books viewings and alerts managers to unanswered enquiries. Same price as Scriwo (Growth plan and above). 14-day free trial of the Growth plan: sign up first, no card needed. The AI never states prices or availability.`,
+    "",
+    "## Watch",
+    `- [${EXPLAINER.name}](${absolute("/video")}): a 2½-minute video with captions and a full transcript. ${VIDEO_ANSWER} Video file: ${absolute(mp4Of(EXPLAINER))}. A ${SHORT.seconds}-second vertical cut: ${absolute(mp4Of(SHORT))}.`,
     "",
     "## Partners",
     `- [White-label and reseller partnerships](${absolute("/white-label")}): agencies, resellers and software companies can offer Scriwo to their own clients. Partnerships are set up with the Scriwo team; branding, domains and pricing are agreed for each partner.`,

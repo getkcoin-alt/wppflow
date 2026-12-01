@@ -21,6 +21,7 @@ export function allRoutes(): Route[] {
     { path: "/case-studies", priority: 0.7 },
     { path: "/white-label", priority: 0.7 },
     { path: "/homes", priority: 0.9 },
+    { path: "/video", priority: 0.8 },
     { path: "/ar", priority: 0.8 },
     { path: "/hi", priority: 0.8 },
     { path: "/free-whatsapp-crm", priority: 0.8 },

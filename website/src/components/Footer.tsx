@@ -35,6 +35,7 @@ export function Footer() {
             { href: "/blog", label: "Guides" },
             { href: "/case-studies", label: "Case studies" },
             { href: "/homes", label: "Scriwo Homes for property agencies" },
+            { href: "/video", label: "Watch Scriwo in 2½ minutes" },
             { href: "/white-label", label: "White-label and partners" },
             { href: "/free-whatsapp-crm", label: "Free WhatsApp CRM" },
             ...COMPARISONS.map((c) => ({ href: `/compare/${c.slug}`, label: `Scriwo vs ${c.them}` })),

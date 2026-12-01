@@ -467,3 +467,25 @@ the limits, the AI line, the record and the switch-off bound the damage; that wh
 is connected to); that it works with any particular program (steps for Claude Desktop, Cursor, VS Code and ChatGPT are written from their
 documentation, not tried in them); one-click "Connect Scriwo" (OAuth is not built: a key, or an address that holds the key); that messages are
 delivered; anything about it on the website.
+
+## Explainer videos on the website (1 December 2026)
+
+Two videos made for the website, in English: a 2½-minute explainer (16:9) and a 45-second vertical cut. They are on `/video` (with chapters, a
+transcript and questions), and the explainer is also on the home page, `/homes` and `/developers`. Everything said in them and about them is in
+`website/src/content/video.ts`, checked by `video.test.ts` and `video-player.test.tsx`. What each scene shows is already covered above
+("Scriwo Homes", "AI agents in Developers"); this section is about what the videos and their pages add.
+
+| Statement | Status | Evidence |
+|---|---|---|
+| Riwo asks buy or rent, area, bedrooms, budget and timeline, keeps the answers as the buyer said them, hands over with a summary, never states a price or availability, and a buyer can ask for a person | Test | Scriwo Homes section above |
+| An assistant connected through MCP can summarise waiting chats, draft a reply and show it first, send it, assign the chat, add a note and set a follow-up; Read only, reply or full control; limits and expiry; every action on record; switch off at any time | Test | AI agents section above (`agent-write.test.js`, `agent-access.test.js`) |
+| Connecting is three steps: Developers, AI agents; make an agent with its numbers and permissions; copy the setup | Test | `agents_studio.test.tsx` |
+| AI agent access is in the Business and Enterprise plans; a 14-day Growth trial with no card | Test | `developer_lock.test.tsx`; plans and signup tests |
+| "Connecting takes about two minutes" and "in seconds, not hours" | **Estimate** | Said in the videos. Not timed with customers. The page text does not repeat the two minutes; the captions and transcript show what the video says |
+| 47 enquiries at midnight, the names, numbers and messages | **Sample data** | Made up for the demonstration. The page says so under every player |
+| Claude and ChatGPT as assistants; Cursor and VS Code appear in the video's logo scene | **Not tried** | Steps are written from their documentation (AI agents section). The page says ChatGPT depends on the plan and workspace and names only Claude and ChatGPT in its own text |
+| The files load only on play, keep a fixed shape, have captions (WebVTT) and a transcript; the sitemap lists the videos; `llms.txt` and `llms-full.txt` list them | Test | `video.test.ts`, `video-player.test.tsx` |
+| The player reports play, 25, 50, 75 percent and finish to the analytics tools | Test | `video-player.test.tsx` |
+
+**Not claimed.** An Arabic or Hindi video (none exists; the page says "Not yet"); that the videos rank or are quoted anywhere; results for any
+customer; a calendar, Property Finder or Bayut connection; that it is the official WhatsApp API.

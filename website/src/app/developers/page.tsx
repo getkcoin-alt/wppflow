@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, PageHero, Crumbs, CtaBand } from "@/components/ui";
+import { VideoShowcase } from "@/components/VideoShowcase";
 import { trackAttrs } from "@/lib/analytics";
 import { TRIAL_LABEL, trialUrl } from "@/lib/signup";
 
@@ -43,6 +44,13 @@ export default function DevelopersPage() {
           <div key={t} className="card p-6"><h2 className="text-lg">{t}</h2><p className="mt-2 text-sm text-fg-2">{b}</p></div>
         ))}
       </Container>
+      <VideoShowcase
+        place="developers"
+        eyebrow="AI agents · 2½ minutes"
+        title="Connect your AI assistant in three steps"
+        body="Open Developers, make an agent and choose its numbers and permissions, then copy the ready-made setup into Claude, ChatGPT or another MCP assistant. AI agent access is included in the Business and Enterprise plans."
+        className="mt-16"
+      />
       <Container className="mt-16">
         <h2 className="text-2xl">Verifying a webhook</h2>
         <p className="mt-3 max-w-2xl text-fg-2">Each delivery carries X-Scriwo-Timestamp and X-Scriwo-Signature headers. The signature is an HMAC-SHA256 of the timestamp, a dot, and the raw body, using your webhook secret:</p>

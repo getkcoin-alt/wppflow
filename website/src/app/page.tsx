@@ -4,6 +4,7 @@ import { LANGUAGE_ALTERNATES } from "@/content/locales";
 import { ArrowRight, Sparkle, ShieldCheck, Gauge, Users, Sparkles, KeyRound, RotateCcw, Sunrise, Zap, Briefcase, UserRoundCheck, Handshake } from "lucide-react";
 import { Container, SectionTitle, FaqList, CtaBand, LinkCard, CheckList } from "@/components/ui";
 import { InboxMock } from "@/components/InboxMock";
+import { VideoShowcase } from "@/components/VideoShowcase";
 import { PlaneTrail, Ribbon } from "@/components/Motion";
 import { RIWO, RIWO_ACTIONS } from "@/content/riwo";
 import { JsonLd } from "@/components/JsonLd";
@@ -80,6 +81,14 @@ export default async function Home() {
         </Container>
         <Ribbon />
       </section>
+
+      <VideoShowcase
+        place="home"
+        eyebrow="Watch · 2½ minutes"
+        title="One shared inbox, with an AI assistant that can run it"
+        body="See how a team answers every WhatsApp enquiry from one inbox, how Riwo qualifies each one, and how Claude, ChatGPT or another MCP assistant can summarise, reply and assign, in three steps and with you in control."
+        className="mt-8"
+      />
 
       <Container className="mt-8">
         <SectionTitle eyebrow="Why teams switch" title="WhatsApp, finally organised for a whole company" intro="The WhatsApp Business app is built for one person. Scriwo is built for the moment a second, fifth or fiftieth person starts answering customers." />
