@@ -16,6 +16,13 @@ export function signupUrl(plan: string, interval?: "monthly" | "yearly"): string
 /** The label every "start" button uses: demos are only for white-label partners. */
 export const TRIAL_LABEL = "Start 14-day free trial";
 
+/** Where "Log in" goes: the app's sign-in page (people who already have a workspace). */
+export const LOGIN_LABEL = "Log in";
+export const SIGNUP_LABEL = "Sign up";
+export function loginUrl(): string {
+  return new URL(SITE.appUrl).toString();
+}
+
 export function trialUrl(): string {
   const url = new URL(SITE.appUrl);
   url.searchParams.set("signup", "1");

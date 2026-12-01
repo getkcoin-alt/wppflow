@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { trackAttrs } from "@/lib/analytics";
-import { TRIAL_LABEL, trialUrl } from "@/lib/signup";
+import { LOGIN_LABEL, SIGNUP_LABEL, loginUrl, trialUrl } from "@/lib/signup";
 
 const NAV = [
   { href: "/features", label: "Features" },
@@ -35,7 +35,8 @@ export function Header() {
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-1 xl:ml-0">
           <ThemeToggle />
-          <a href={trialUrl()} {...trackAttrs("trial_click", { place: "header" })} className="btn-primary hidden !py-2 text-sm sm:inline-flex">{TRIAL_LABEL}</a>
+          <a href={loginUrl()} {...trackAttrs("login_click", { place: "header" })} className="rounded-full px-3 py-2 text-sm font-medium text-fg hover:bg-surface-2">{LOGIN_LABEL}</a>
+          <a href={trialUrl()} {...trackAttrs("trial_click", { place: "header" })} title="Sign up and start your 14-day free trial" className="btn-primary hidden !py-2 text-sm sm:inline-flex">{SIGNUP_LABEL}</a>
           <button
             type="button"
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface-2 xl:hidden"
@@ -55,6 +56,11 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-4">
+            <a href={loginUrl()} {...trackAttrs("login_click", { place: "mobile-menu" })} className="btn-ghost !py-3 text-base">{LOGIN_LABEL}</a>
+            <a href={trialUrl()} {...trackAttrs("trial_click", { place: "mobile-menu" })} className="btn-primary !py-3 text-base">{SIGNUP_LABEL}</a>
+          </div>
+          <p className="mt-2 text-center text-xs text-fg-3">Sign up to start your 14-day free trial. No card needed.</p>
         </nav>
       )}
     </header>

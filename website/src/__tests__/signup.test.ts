@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { signupUrl, trialUrl } from "@/lib/signup";
+import { readFileSync } from "node:fs";
+import { loginUrl, signupUrl, trialUrl } from "@/lib/signup";
 
 describe("where the pricing buttons go", () => {
   it("Get started free opens the app's sign-up with the Free plan, and no billing period", () => {
@@ -19,5 +20,24 @@ describe("where the pricing buttons go", () => {
   });
   it("never carries a price: the server works that out when the payment opens", () => {
     expect(signupUrl("growth", "yearly")).not.toMatch(/price|amount|total|\d{3,}/i);
+  });
+});
+
+describe("Log in and Sign up on every page", () => {
+  it("Log in opens the app's sign-in page and carries nothing else", () => {
+    const u = new URL(loginUrl());
+    expect(u.origin).toBe("https://app.scriwo.com");
+    expect([...u.searchParams]).toEqual([]);
+  });
+  it("the header (desktop and phone menu) and the footer offer both, Sign up leading to the trial sign-up", () => {
+    for (const file of ["Header", "Footer"]) {
+      const src = readFileSync(`src/components/${file}.tsx`, "utf8");
+      expect(src, file).toMatch(/loginUrl\(\)/);
+      expect(src, file).toMatch(/trialUrl\(\)/);
+      expect(src, file).toMatch(/LOGIN_LABEL/);
+      expect(src, file).toMatch(/SIGNUP_LABEL/);
+    }
+    const header = readFileSync("src/components/Header.tsx", "utf8");
+    expect(header.match(/loginUrl\(\)/g)?.length).toBe(2);
   });
 });
