@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { OTP_OFFER } from "@/content/otp";
 import Link from "next/link";
 import { Container, PageHero, Crumbs, CtaBand } from "@/components/ui";
+import { VideoShowcase } from "@/components/VideoShowcase";
 import { trackAttrs } from "@/lib/analytics";
 import { TRIAL_LABEL, trialUrl } from "@/lib/signup";
 
@@ -47,6 +48,13 @@ export default function DevelopersPage() {
       <Container className="mt-10">
         <div className="card p-6"><h2 className="text-xl">Free WhatsApp OTP API</h2><p className="mt-3 text-fg-2">{OTP_OFFER}</p><div className="mt-4 flex flex-wrap gap-4"><Link href="/free-whatsapp-otp" className="text-brand hover:underline">Explore free OTP and code samples</Link><Link href="/blog/whatsapp-otp-api-quickstart" className="text-brand hover:underline">API quickstart</Link></div></div>
       </Container>
+      <VideoShowcase
+        place="developers"
+        eyebrow="AI agents · 2½ minutes"
+        title="Connect your AI assistant in three steps"
+        body="Open Developers, make an agent and choose its numbers and permissions, then copy the ready-made setup into Claude, ChatGPT or another MCP assistant. AI agent access is included in the Business and Enterprise plans."
+        className="mt-16"
+      />
       <Container className="mt-16">
         <h2 className="text-2xl">Verifying a webhook</h2>
         <p className="mt-3 max-w-2xl text-fg-2">Each delivery carries X-Scriwo-Timestamp and X-Scriwo-Signature headers. The signature is an HMAC-SHA256 of the timestamp, a dot, and the raw body, using your webhook secret:</p>

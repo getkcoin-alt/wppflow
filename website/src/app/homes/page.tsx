@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Gift, ShieldCheck, UserCheck } from "lucide-react";
 import { Container, Crumbs, CtaBand, FaqList, PageHero, SectionTitle } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
+import { VideoShowcase } from "@/components/VideoShowcase";
 import { HOMES, HOMES_DATA, HOMES_DATA_NOTE, HOMES_FAQS, HOMES_LOST_LEAD, HOMES_MCP, HOMES_OFFER, HOMES_PROS, HOMES_STEPS, HOMES_WONT } from "@/content/homes";
 import { faqPage } from "@/lib/jsonld";
 import { trialUrl } from "@/lib/signup";
@@ -42,6 +43,14 @@ export default function HomesPage() {
           </div>
         </div>
       </Container>
+
+      <VideoShowcase
+        place="homes"
+        eyebrow="Watch · 2½ minutes"
+        title="See a 47-enquiry night handled, and your inbox run by your AI assistant"
+        body="One shared WhatsApp inbox for the whole agency, Riwo qualifying every buyer, and Claude, ChatGPT or another MCP assistant summarising, replying and assigning, with you in control."
+        className="mt-20"
+      />
 
       <Container className="mt-20 grid gap-12 lg:grid-cols-[1fr_1fr]">
         <div>

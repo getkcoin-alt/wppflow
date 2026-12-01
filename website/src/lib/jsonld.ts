@@ -2,6 +2,7 @@ import { SITE, absolute } from "./site";
 import type { Faq } from "@/content/faqs";
 import { PLANS, type Plan } from "@/content/plans";
 import { LEGAL } from "./legal";
+import { CHAPTERS, EXPLAINER, VIDEO_ANSWER, mp4Of, type VideoAsset } from "@/content/video";
 
 export const organization = () => ({
   "@context": "https://schema.org",
@@ -97,3 +98,54 @@ export const speakable = (path: string, selectors: string[]) => ({
   url: absolute(path),
   speakable: { "@type": "SpeakableSpecification", cssSelector: selectors },
 });
+
+const PAGE_FOR_VIDEO = "/video";
+
+/** What the video says, as one block of text for search and answer engines. */
+export const videoTranscript = () => CHAPTERS.map((c) => `${c.title}. ${c.summary}`).join(" ");
+
+/**
+ * A video on this site. The main video lists its chapters as clips so a search result can link to the part that answers the
+ * question; every video points at its file, thumbnail, captions and the page that explains it.
+ */
+export const videoObject = (v: VideoAsset, opts: { pageUrl?: string; chapters?: boolean } = {}) => {
+  const page = opts.pageUrl ?? absolute(PAGE_FOR_VIDEO);
+  const isMain = v.id === EXPLAINER.id;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${absolute(PAGE_FOR_VIDEO)}#${v.id}`,
+    name: v.name,
+    description: v.description,
+    thumbnailUrl: [absolute(v.poster), absolute(v.posterWebp)],
+    uploadDate: v.uploaded,
+    duration: v.iso,
+    contentUrl: absolute(mp4Of(v)),
+    url: page,
+    inLanguage: "en",
+    isFamilyFriendly: true,
+    width: v.width,
+    height: v.height,
+    encodingFormat: "video/mp4",
+    publisher: { "@id": absolute("/#organization") },
+    about: [
+      { "@type": "SoftwareApplication", name: SITE.name, url: SITE.url },
+      { "@type": "Thing", name: "Model Context Protocol (MCP)", url: "https://modelcontextprotocol.io" },
+      { "@type": "Thing", name: "Shared WhatsApp inbox" },
+    ],
+    keywords: "shared WhatsApp inbox, WhatsApp CRM, AI assistant, MCP, Claude, ChatGPT, real estate WhatsApp, property agency CRM, Riwo",
+    transcript: isMain ? `${VIDEO_ANSWER} ${videoTranscript()}` : v.description,
+    caption: { "@type": "MediaObject", encodingFormat: "text/vtt", contentUrl: absolute(v.captions), inLanguage: "en" },
+    ...(isMain && opts.chapters !== false
+      ? {
+          hasPart: CHAPTERS.map((c) => ({
+            "@type": "Clip",
+            name: c.title,
+            startOffset: c.start,
+            endOffset: c.end,
+            url: `${page}#t=${c.start}`,
+          })),
+        }
+      : {}),
+  };
+};

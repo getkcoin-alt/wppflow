@@ -12,6 +12,7 @@ import { getCatalogue, taxNote } from "@/lib/catalogue";
 import { RIWO, RIWO_ACTIONS, RIWO_AUTOMATIC, RIWO_FAQS, RIWO_STEPS } from "@/content/riwo";
 import { PARTNERS, PARTNER_FAQS, PARTNER_STEPS, PARTNER_TOPICS } from "@/content/partners";
 import { HOMES_MCP } from "@/content/homes";
+import { CHAPTERS, EXPLAINER, SHORT, VIDEO_ANSWER, VIDEO_FAQS, VIDEO_NOTE, VIDEO_STEPS, clock, mp4Of } from "@/content/video";
 
 // Prices come from the product and are looked at again every five minutes.
 export const revalidate = 300;
@@ -73,6 +74,10 @@ export async function GET() {
     ...HOMES_MCP.clients.map((client) => `- ${client.title}: ${client.body}`), "",
     ...HOMES_MCP.prompts.map((example) => `- ${example.title}: ${example.prompt}`), "",
     ...HOMES_MCP.steps.map((step, i) => `${i + 1}. ${step}`), "", HOMES_MCP.control, HOMES_MCP.scope, "");
+  out.push(`## Video: ${EXPLAINER.name}`, `URL: ${absolute("/video")}`, `Video file: ${absolute(mp4Of(EXPLAINER))}. Captions: ${absolute(EXPLAINER.captions)}. Short vertical cut (${SHORT.seconds} seconds): ${absolute(mp4Of(SHORT))}.`, "", VIDEO_ANSWER, "",
+    "Scenes:", ...CHAPTERS.map((c) => `- ${clock(c.start)} ${c.title}: ${c.summary}`), "",
+    "How to connect an AI assistant:", ...VIDEO_STEPS.map((s, i) => `${i + 1}. ${s}`), "", VIDEO_NOTE, "",
+    ...VIDEO_FAQS.flatMap((q) => [`Q: ${q.q}`, `A: ${q.a}`]), "");
   out.push("## Locations", ...CITIES.map((c) => `- WhatsApp CRM ${c.name} (${c.region}, ${c.country}): ${c.local} ${absolute(`/whatsapp-crm/${c.slug}`)}`), "");
   out.push("## Contact", `- Contact form: ${absolute("/contact")}`, `- Sales on WhatsApp: ${SITE.whatsappDisplay}`);
   return new Response(out.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

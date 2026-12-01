@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Video, captions and posters: files that rarely change, so browsers and CDNs keep them for a week.
+      { source: "/video/:file", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
       {
         source: "/(.*)",
         headers: [
