@@ -70,3 +70,11 @@ describe("conservative search improvements", () => {
     expect(redirects).toContainEqual(expect.objectContaining({ source: "/", destination: "https://app.scriwo.com/", has: [{ type: "query", key: "invite" }], permanent: false }));
   });
 });
+
+describe("analytics", () => {
+  it("sends events to the www.scriwo.com Analytics property", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync("src/components/Analytics.tsx", "utf8");
+    expect(src).toContain('process.env.NEXT_PUBLIC_GA_ID || "G-N8SJLVKL23"');
+  });
+});

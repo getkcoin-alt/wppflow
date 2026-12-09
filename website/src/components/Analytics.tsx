@@ -10,8 +10,8 @@ import { readConsent, saveConsent, track, type EventName } from "@/lib/analytics
 const CLARITY_SETTING = process.env.NEXT_PUBLIC_CLARITY_ID || "z1r8fr6pdq";
 const CLARITY_ID = CLARITY_SETTING === "off" ? "" : CLARITY_SETTING.replace(/[^a-z0-9]/gi, "");
 
-// Google Analytics 4 property for www.scriwo.com. NEXT_PUBLIC_GA_ID overrides it; "off" disables it.
-const GA_SETTING = process.env.NEXT_PUBLIC_GA_ID || "G-JDN3EJSHC2";
+// Google Analytics 4 property "www.scriwo.com" (property 562456482, stream "WPP"). NEXT_PUBLIC_GA_ID overrides it; "off" disables it.
+const GA_SETTING = process.env.NEXT_PUBLIC_GA_ID || "G-N8SJLVKL23";
 const GA_ID = GA_SETTING === "off" ? "" : GA_SETTING.replace(/[^A-Z0-9-]/gi, "");
 
 // Consent Mode: analytics and advertising signals stay denied until the visitor accepts. Accept
