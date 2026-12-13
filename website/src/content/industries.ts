@@ -8,6 +8,11 @@ export type Industry = {
   workflow: { title: string; body: string }[];
   tip: string;
   features: string[];
+  /** Search snippet; defaults to the intro. */
+  metaDescription?: string;
+  /** Pages to send readers on to, such as an industry edition. */
+  next?: { label: string; href: string; body: string }[];
+  faqs?: { q: string; a: string }[];
 };
 
 export const INDUSTRIES: Industry[] = [
@@ -15,7 +20,9 @@ export const INDUSTRIES: Industry[] = [
     slug: "real-estate",
     name: "Real estate",
     keyword: "WhatsApp CRM for real estate",
-    title: "WhatsApp CRM for real estate agencies in Dubai and India",
+    title: "WhatsApp CRM for real estate agencies in Dubai, the UAE and India",
+    metaDescription:
+      "A WhatsApp CRM for real estate: every agent's number in one inbox, leads assigned in minutes, budget and area kept as notes, and client chats kept when agents leave.",
     intro:
       "Property enquiries arrive on WhatsApp at all hours, from portals, ads and referrals, and each agent works them on their own phone. Scriwo puts every agent's chats in front of the manager, so leads are followed up and never vanish when an agent moves on.",
     problems: [
@@ -30,6 +37,19 @@ export const INDUSTRIES: Industry[] = [
     ],
     tip: "In Dubai, buyers often compare three or four agencies in the same hour. Reply to a portal lead inside five minutes and you are usually the first, not the fourth.",
     features: ["multiple-whatsapp-numbers", "chat-assignment", "private-notes-and-mentions"],
+    next: [
+      { label: "Scriwo Homes", href: "/homes", body: "The real-estate edition: buyers and renters qualified on WhatsApp, a property pipeline, listings matched by rule and viewings that cannot clash. Same price." },
+      { label: "Watch it in 2½ minutes", href: "/video", body: "A walkthrough of the shared inbox, Riwo and connecting an AI assistant, with sample data." },
+      { label: "WhatsApp for real estate agents", href: "/blog/whatsapp-for-real-estate-agents", body: "The first reply, the qualifying questions and follow-ups after a viewing." },
+    ],
+    faqs: [
+      { q: "What is a WhatsApp CRM for real estate?", a: "It puts every agent's WhatsApp conversations in one shared inbox, so each property enquiry has an owner, notes on budget, area and timeline, and a follow-up. Managers can see which enquiries were answered, and the history stays with the agency." },
+      { q: "Can agents keep their own WhatsApp numbers?", a: "Yes. Each agent links their own number by scanning a QR code, the way WhatsApp Web works. No new number is needed." },
+      { q: "What happens to client chats when an agent leaves?", a: "Conversations already in the inbox stay with the agency, with their notes, and can be assigned to another agent. Replies cannot go out from a number that is no longer linked, so introduce the new agent to active clients before you remove it." },
+      { q: "Is Scriwo the official WhatsApp Business API?", a: "No. Scriwo links numbers the way WhatsApp Web does and is not affiliated with WhatsApp or Meta. Message people who expect to hear from you, and pace broadcasts to contacts who opted in." },
+      { q: "Does it import listings from Property Finder or Bayut?", a: "Not yet. Listings are added in Scriwo Homes, where they are matched to buyers by budget, area, type and bedrooms." },
+      { q: "Is there a free trial?", a: "Yes. Sign up with no card and your workspace starts on the Growth plan for 14 days. After that it keeps working on the Free plan until you choose a plan." },
+    ],
   },
   {
     slug: "clinics-and-healthcare",

@@ -565,6 +565,168 @@ export const POSTS: Post[] = [
     ],
     related: ["chat-assignment", "whatsapp-sales-pipeline", "ai-handoff-and-disclosure"],
   },
+  {
+    slug: "whatsapp-for-real-estate-agents",
+    title: "WhatsApp for real estate agents: reply, qualify and follow up on property leads",
+    description: "A practical guide to WhatsApp for real estate: the first reply to a property enquiry, the questions that qualify a buyer or tenant, follow-ups after a viewing and how a team shares the work.",
+    keyword: "WhatsApp for real estate",
+    published: "2026-12-13",
+    readingMinutes: 7,
+    answer:
+      "WhatsApp works for real estate when every enquiry gets a fast, useful first reply, the same few qualifying questions, an owner and a dated next step. Reply with something the buyer can act on, ask whether they want to buy, rent or sell, the area, property type, bedrooms, budget and timeline, keep the answers as notes, and follow up after every viewing. A shared inbox lets a team do this without passing phones around.",
+    sections: [
+      {
+        heading: "Why the first reply matters",
+        body: [
+          "A buyer or tenant who enquires on a portal or an ad often contacts several agencies at once. The agency whose reply is useful first, with a relevant option and a clear next step, usually keeps the conversation.",
+          "A useful first reply confirms what they asked about, offers one or two relevant options or a brochure, and asks one question that moves things forward. \"Hi, is this still available?\" deserves more than \"Yes\".",
+        ],
+      },
+      {
+        heading: "The questions that qualify a property lead",
+        body: ["Ask the same questions every time, so any agent can pick the lead up later. Keep the buyer's own words: \"around 1.8\" is not the same as \"1.8 maximum\"."],
+        list: [
+          "Buy, rent or sell?",
+          "Which area or community?",
+          "Property type and number of bedrooms.",
+          "Budget, as the buyer said it.",
+          "Timeline: when they want to move or decide.",
+          "For a purchase, whether it is cash or with a mortgage, if they are happy to say.",
+        ],
+        links: [{ label: "How Scriwo Homes asks these questions for you", href: "/homes" }],
+      },
+      {
+        heading: "Follow up after every viewing",
+        body: [
+          "Most property deals take several conversations. After each viewing, send a short message the same day: what they liked, what they did not, and the next option or step. Then set a dated follow-up so it does not depend on someone remembering.",
+          "If a buyer goes quiet, a manager should be able to see it and hand the chat to someone else, with the notes, so the buyer is not asked the same questions twice.",
+        ],
+      },
+      {
+        heading: "Working WhatsApp as a team",
+        body: ["Agents usually keep their own numbers, and clients are used to messaging them directly. A team inbox keeps that and adds what the brokerage needs."],
+        list: [
+          "Each agent links their own number; the manager sees every conversation in one place.",
+          "New enquiries are assigned to whoever is free, not whoever saw them first.",
+          "Budget, area and viewing times are kept as private notes, never sent to the client.",
+          "Saved replies carry brochures, payment plans and location pins.",
+        ],
+        links: [
+          { label: "WhatsApp CRM for real estate", href: "/industries/real-estate" },
+          { label: "Watch the 2½-minute walkthrough", href: "/video" },
+        ],
+      },
+      {
+        heading: "What to avoid",
+        body: [
+          "Do not send bulk messages to people who never asked to hear from you, and pace any broadcast to contacts who opted in. Unsolicited bulk messaging is a common reason numbers get restricted.",
+          "Do not promise prices, availability or returns you have not checked. Send figures only from your agency's own, current information.",
+        ],
+        links: [{ label: "How to avoid a WhatsApp number ban", href: "/blog/avoid-whatsapp-number-ban-broadcasts" }],
+      },
+    ],
+    related: ["chat-assignment", "private-notes-and-mentions", "multiple-whatsapp-numbers"],
+    industries: ["real-estate"],
+    country: "UAE",
+  },
+  {
+    slug: "real-estate-agent-leaves-whatsapp-clients",
+    title: "When a property agent leaves, do their WhatsApp clients leave too?",
+    description: "What happens to buyer and tenant conversations when a real estate agent leaves, what a brokerage can keep, and how to set up WhatsApp so the client history stays with the agency.",
+    keyword: "real estate agent leaves with clients",
+    published: "2026-12-13",
+    readingMinutes: 5,
+    answer:
+      "If an agent works leads only on their own phone, the client conversations usually leave with them. If the agent's number is linked to the brokerage's shared inbox, the conversations already in the inbox stay with the brokerage when you remove the number, with their notes, and you can assign them to another agent. Replies cannot go out from a number that is no longer linked, and new messages to that agent's personal number will not reach you, so introduce the new agent to active clients before the number is removed, and consider agency-owned numbers for key roles.",
+    sections: [
+      {
+        heading: "Why it happens",
+        body: [
+          "Most property agents use WhatsApp on their own phone and number. Months of buyer conversations, documents and viewing history sit on that phone. When the agent leaves, the brokerage often has no record of who was talking to whom, or what was promised.",
+        ],
+      },
+      {
+        heading: "What a shared inbox changes",
+        body: ["With each agent's number linked to the brokerage's inbox, the conversations are also held by the brokerage, not only on the agent's phone."],
+        list: [
+          "The manager can see every chat while the agent is still there, not only after they leave.",
+          "Private notes record budget, area, timeline and what was agreed.",
+          "When the agent leaves, remove their number. The conversations already in the inbox stay, with their notes, and each chat can be assigned to another agent, who continues from their own linked number.",
+          "Export contacts, conversations and assignments at any time.",
+        ],
+        links: [{ label: "Chat assignment", href: "/features/chat-assignment" }],
+      },
+      {
+        heading: "What it does not change",
+        body: [
+          "The phone number still belongs to whoever owns the SIM. After an agent's number is removed, clients who message that number reach the agent, not the brokerage. Replies cannot be sent from a number that is no longer linked, so send each active client a short message introducing their new contact before you remove it.",
+          "For roles with high turnover, an agency-owned number that passes from agent to agent keeps both the history and the number with the brokerage.",
+        ],
+      },
+      {
+        heading: "A short handover checklist",
+        body: [],
+        list: [
+          "Check the departing agent's open chats and follow-ups in the inbox.",
+          "Reassign each active buyer or tenant to another agent, with a note.",
+          "Message active clients with their new contact while the agent's number is still linked.",
+          "Export the data you need to keep, then remove the agent's access and number.",
+        ],
+        links: [
+          { label: "WhatsApp CRM for real estate", href: "/industries/real-estate" },
+          { label: "Scriwo Homes for property agencies", href: "/homes" },
+        ],
+      },
+    ],
+    related: ["multiple-whatsapp-numbers", "chat-assignment", "security-and-roles"],
+    industries: ["real-estate"],
+    country: "UAE",
+  },
+  {
+    slug: "real-estate-whatsapp-inbox-claude-chatgpt",
+    title: "Run a real estate WhatsApp inbox from Claude or ChatGPT",
+    description: "How a property agency can connect its WhatsApp inbox to Claude or ChatGPT through MCP: what the assistant can do, the permissions you set, and prompts for buyer and tenant enquiries.",
+    keyword: "real estate AI assistant WhatsApp",
+    published: "2026-12-13",
+    readingMinutes: 5,
+    answer:
+      "A property agency on Scriwo Homes can connect its WhatsApp inbox to Claude, ChatGPT or another assistant that supports remote MCP. The assistant can summarise buyer and tenant enquiries, draft and send replies, add notes, assign chats and create follow-up tasks, within the numbers, permissions, message limits and expiry an owner sets. AI agent access is included in the Business and Enterprise plans.",
+    sections: [
+      {
+        heading: "What you can ask it",
+        body: [],
+        list: [
+          "\"Summarise the buyer and tenant chats waiting for a reply. Include the budget, preferred area and bedrooms they mentioned.\"",
+          "\"Draft a follow-up for the Dubai Marina buyer using our saved replies. Show it to me before sending it on WhatsApp.\"",
+          "\"Assign this chat to Aisha, add a private note with the buyer's requirements and create a task to call them tomorrow.\"",
+        ],
+      },
+      {
+        heading: "How to connect it",
+        body: [],
+        list: [
+          "An owner or administrator opens Developers → AI agents, creates an agent and chooses which WhatsApp numbers it can access.",
+          "Choose Read only, Read and reply or Full inbox control, and set message limits and expiry.",
+          "Copy the connection setup into Claude, ChatGPT (where your ChatGPT plan and workspace allow a custom MCP connection) or another MCP client.",
+        ],
+        links: [
+          { label: "Developers: AI agents and MCP", href: "/developers" },
+          { label: "Watch the setup in the walkthrough", href: "/video" },
+        ],
+      },
+      {
+        heading: "What stays in your control",
+        body: [
+          "You choose each agent's numbers, permissions, message limits and expiry, can review its activity and can revoke access. Starting chats with new numbers needs a separate owner setting. Information the assistant reads is shared with the AI service you connect, so choose one your agency is comfortable with.",
+          "Listings, property matching and viewing bookings are managed in Scriwo Homes itself. MCP access currently covers inbox work and follow-up tasks.",
+        ],
+        links: [{ label: "Scriwo Homes for property agencies", href: "/homes" }],
+      },
+    ],
+    related: ["ai-sales-assistant", "chat-assignment", "whatsapp-api-and-webhooks"],
+    industries: ["real-estate"],
+    country: "UAE",
+  },
 ];
 
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug);

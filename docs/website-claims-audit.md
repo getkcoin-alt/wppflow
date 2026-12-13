@@ -489,3 +489,18 @@ transcript and questions), and the explainer is also on the home page, `/homes` 
 
 **Not claimed.** An Arabic or Hindi video (none exists; the page says "Not yet"); that the videos rank or are quoted anywhere; results for any
 customer; a calendar, Property Finder or Bayut connection; that it is the official WhatsApp API.
+
+## Real-estate guides and the real-estate page (13 December 2026)
+
+Three new guides (`/blog/whatsapp-for-real-estate-agents`, `/blog/real-estate-agent-leaves-whatsapp-clients`,
+`/blog/real-estate-whatsapp-inbox-claude-chatgpt`), FAQs and "Go further" links on `/industries/real-estate`, and guide links on `/homes`.
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Removing an agent's number keeps the conversations already in the inbox, with their notes; they can be assigned to another agent | Code | `removeTenantSession` deletes only the `whatsapp_sessions` row; `conversations.session_name` has no cascade; an agent sees chats assigned to them (`conversationRoutes.js`) |
+| Replies cannot go out from a number that is no longer linked; messages to the agent's personal number no longer reach the agency | Stated as a limit | The guide tells agencies to introduce the new agent before removing the number |
+| Riwo's qualifying questions: buy, rent or sell, area, type and bedrooms, budget, timeline | As in "Scriwo Homes" above | The guide adds "cash or mortgage" as advice for agents, not as something Riwo asks |
+| MCP: Business and Enterprise; ChatGPT depends on plan and workspace; covers inbox work and follow-up tasks, not listings or viewings | As in "AI agents in Developers" above | Same wording as `HOMES_MCP` |
+| Property Finder or Bayut import | Not built | FAQ answers "Not yet" |
+
+`real-estate.test.ts` fails if these pages say "100%", "guarantee", "calendar sync" or "official WhatsApp API", or drop the stated limits.

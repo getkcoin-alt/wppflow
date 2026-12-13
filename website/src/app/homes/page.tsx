@@ -6,11 +6,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { VideoShowcase } from "@/components/VideoShowcase";
 import { HOMES, HOMES_DATA, HOMES_DATA_NOTE, HOMES_FAQS, HOMES_LOST_LEAD, HOMES_MCP, HOMES_OFFER, HOMES_PROS, HOMES_STEPS, HOMES_WONT } from "@/content/homes";
 import { faqPage } from "@/lib/jsonld";
+import { GuideLinks } from "@/components/GuideLinks";
+import { guidesFor } from "@/content/blog";
 import { trialUrl } from "@/lib/signup";
 import { trackAttrs } from "@/lib/analytics";
 
 export const metadata: Metadata = {
-  title: "Scriwo Homes — WhatsApp CRM for Property Agencies in Dubai and the UAE",
+  title: "Scriwo Homes — WhatsApp CRM for Real Estate Agencies in Dubai and the UAE",
   description:
     "Scriwo's AI CRM for property agencies: qualify buyers and renters on WhatsApp, assign every lead, match listings, book viewings and see which enquiries nobody answered. The same price as Scriwo, with a 14-day free trial and no card.",
   alternates: { canonical: "/homes" },
@@ -171,6 +173,7 @@ export default function HomesPage() {
         </ol>
       </Container>
 
+      <GuideLinks title="Guides for property agencies" posts={guidesFor({ industry: "real-estate" })} />
       <Container className="mt-24">
         <SectionTitle eyebrow="Questions" title="About Scriwo Homes" />
         <div className="mt-8"><FaqList faqs={HOMES_FAQS} /></div>

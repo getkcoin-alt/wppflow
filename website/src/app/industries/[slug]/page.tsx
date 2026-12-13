@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Lightbulb } from "lucide-react";
-import { Container, PageHero, SectionTitle, CtaBand, Crumbs, LinkCard } from "@/components/ui";
+import { Container, PageHero, SectionTitle, CtaBand, Crumbs, LinkCard, FaqList } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { GuideLinks } from "@/components/GuideLinks";
 import { guidesFor } from "@/content/blog";
 import { INDUSTRIES, industryBySlug } from "@/content/industries";
 import { featureBySlug } from "@/content/features";
 import { CITIES } from "@/content/cities";
-import { speakable } from "@/lib/jsonld";
+import { speakable, faqPage } from "@/lib/jsonld";
 import { trackAttrs } from "@/lib/analytics";
 import { TRIAL_LABEL, trialUrl } from "@/lib/signup";
 
@@ -21,7 +21,7 @@ export const generateStaticParams = () => INDUSTRIES.map((i) => ({ slug: i.slug 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const i = industryBySlug((await params).slug);
   if (!i) return {};
-  return { title: i.title, description: i.intro.slice(0, 158), alternates: { canonical: `/industries/${i.slug}` } };
+  return { title: i.title, description: i.metaDescription || i.intro.slice(0, 158), alternates: { canonical: `/industries/${i.slug}` } };
 }
 
 export default async function IndustryPage({ params }: Props) {
@@ -31,7 +31,7 @@ export default async function IndustryPage({ params }: Props) {
   const cities = CITIES.filter((c) => c.industries.includes(i.slug));
   return (
     <>
-      <JsonLd data={speakable(path, ["[data-speakable]"])} />
+      <JsonLd data={i.faqs ? [speakable(path, ["[data-speakable]"]), faqPage(i.faqs)] : speakable(path, ["[data-speakable]"])} />
       <Crumbs items={[{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }, { name: i.name, path }]} />
       <PageHero eyebrow={i.keyword} title={i.title} intro={i.intro}>
         <a href={trialUrl()} {...trackAttrs("trial_click", { place: "industries" })} className="btn-primary">{TRIAL_LABEL} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
@@ -76,7 +76,21 @@ export default async function IndustryPage({ params }: Props) {
           </div>
         </Container>
       )}
+      {i.next && (
+        <Container className="mt-16">
+          <h2 className="text-2xl">Go further</h2>
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            {i.next.map((n) => <LinkCard key={n.href} href={n.href} title={n.label} body={n.body} />)}
+          </div>
+        </Container>
+      )}
       <GuideLinks title={`Guides for ${i.name.toLowerCase()} teams`} posts={guidesFor({ industry: i.slug })} />
+      {i.faqs && (
+        <Container className="mt-16">
+          <SectionTitle eyebrow="Questions" title={`${i.keyword}: common questions`} />
+          <div className="mt-8"><FaqList faqs={i.faqs} /></div>
+        </Container>
+      )}
       <CtaBand title={`Run ${i.name.toLowerCase()} WhatsApp as a team`} />
     </>
   );
